@@ -923,6 +923,12 @@ html.lv-open body{overflow:hidden;}
 .pg-same i,.pg-first i{background:var(--s1);color:var(--muted2);}
 .pg-plan i{background:rgba(77,171,247,0.14);color:#4dabf7;}
 .pg-ok{width:100%;margin-top:12px;}
+.pushh-card{display:flex;align-items:flex-start;gap:12px;margin:0 0 14px;padding:13px 14px;border-radius:14px;border:1px solid rgba(255,176,32,0.45);background:rgba(255,176,32,0.08);color:var(--text);}
+.pushh-card.soft{border-color:rgba(168,224,99,0.4);background:rgba(168,224,99,0.07);}
+.pushh-card i{flex:none;color:#ffb020;font-size:20px;line-height:1;margin-top:1px;}.pushh-card.soft i{color:var(--mob);}
+.pushh-card>div{flex:1;min-width:0;}.pushh-card b{display:block;font-size:14.5px;}.pushh-card small{display:block;font-size:12.5px;color:var(--muted2);line-height:1.45;margin-top:3px;}
+.pushh-btn{margin-top:9px;border:0;border-radius:9px;background:var(--mob);color:#0a0b0e;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:13.5px;letter-spacing:0.05em;text-transform:uppercase;padding:8px 13px;cursor:pointer;}
+.pushh-x{flex:none;background:none;border:0;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;padding:0 4px;}
 .auth-link{display:block!important;width:auto!important;margin-left:auto!important;margin-right:auto!important;padding:7px 14px!important;border-radius:9px!important;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;text-decoration-thickness:1.5px;transition:color .18s ease,background-color .18s ease,text-decoration-color .18s ease,transform .12s ease;-webkit-tap-highlight-color:transparent;}
 .auth-link:hover{color:#d2d6de!important;background:rgba(255,255,255,0.06)!important;text-decoration-color:currentColor;}
 .auth-link.al-pri:hover{color:#c6f28f!important;background:rgba(168,224,99,0.10)!important;}
@@ -2951,7 +2957,7 @@ var profilePhotoData=null;
 var TRAINER_ID=null;
 var PLAYER_MODE=false;
 /* ===== AUTO-ACTUALIZACIÓN ===== */
-var APP_VERSION='20261126-4';
+var APP_VERSION='20261202-1';
 (function(){
   try{
     setTimeout(function(){
@@ -4303,6 +4309,7 @@ async function bootApp(){
     activateCoach();
     try{notifStartPolling();}catch(e){}
     try{setTimeout(pushResync,2500);}catch(e){}
+    try{setTimeout(coachPushHealth,7000);}catch(e){}
     try{setTimeout(function(){if(!TPL_LOADED)loadTemplates().catch(function(){});},4000);}catch(e){}
     try{pdConsumeLink();}catch(e){}
     var ib=document.getElementById('invites-btn');if(ib)ib.style.display=isAdmin?'':'none';
@@ -6906,6 +6913,7 @@ async function checkAthletePin(){
   applyAthleteData(r.data);
   setTimeout(function(){try{liveStart();}catch(e){}},1500);
   setTimeout(function(){try{pushResync();}catch(e){}},2500);
+  setTimeout(function(){try{pushQFlush();}catch(e){}},4000);
   var pid=PLAYERS[0].id;
   closePlayerPinModal();
   renderSelect();
@@ -12860,7 +12868,9 @@ async function pushResync(){
     if(isCoach&&!MY_UID)return;
     var who=pushWho();if(_pushResynced===who)return;
     var prev=null;try{prev=localStorage.getItem('pd_push_who');}catch(e){}
-    if(prev&&prev!==who)return; /* este dispositivo recibe los avisos de otra persona */
+    /* Si el dispositivo es de otra persona no lo tocamos. Excepción: el profe que entra con su cuenta recupera
+       un dispositivo que quedó marcado como de un alumno (pasa si abrió el link de un alumno para probar). */
+    if(prev&&prev!==who&&!(isCoach&&prev.indexOf('a:')===0))return;
     var reg=await navigator.serviceWorker.getRegistration();
     if(!reg)reg=await registerSW();if(!reg)return;
     try{await navigator.serviceWorker.ready;}catch(e){}
@@ -13134,16 +13144,34 @@ function notifyPlayer(pid,title,text,url){
       },function(e){console.error('notifyPlayer fallo',e);pushWarn(pid,'err');});
   }catch(e){console.error('notifyPlayer excepcion',e);}
 }
-function notifyCoach(title,text,link){
+function notifyCoach(title,text,link,_retry){
   if(!ATH_TOKEN){console.warn('notifyCoach: sin token de alumno');return;}
+  var item=_retry||{t:title,b:text,u:pdLinkUrl(link),ts:Date.now(),n:0};
+  var fail=function(why){console.error('notifyCoach fallo',why);pushQAdd(item);};
   try{
-    sb.functions.invoke('send-push',{body:{to:'my_coach',athlete_token:ATH_TOKEN,title:title,body:text,url:pdLinkUrl(link)}})
+    sb.functions.invoke('send-push',{body:{to:'my_coach',athlete_token:ATH_TOKEN,title:item.t,body:item.b,url:item.u}})
       .then(function(r){
-        if(r&&r.error)console.error('notifyCoach error',r.error);
+        if(r&&r.error)fail(r.error);
+        else if(r&&r.data&&r.data.error)fail(r.data.error);
         else console.log('notifyCoach ok',r&&r.data);
-      },function(e){console.error('notifyCoach fallo',e);});
-  }catch(e){console.error('notifyCoach excepcion',e);}
+      },fail);
+  }catch(e){fail(e);}
 }
+/* Cola de avisos al profe que no salieron (sin señal, función caída…): se reintentan al volver a abrir la app.
+   Se descartan después de 12 h o 5 intentos, para no mandar avisos viejos. */
+var PUSHQ_KEY='pd_pushq';
+function pushQGet(){try{return JSON.parse(localStorage.getItem(PUSHQ_KEY)||'[]')||[];}catch(e){return [];}}
+function pushQSet(q){try{if(q.length)localStorage.setItem(PUSHQ_KEY,JSON.stringify(q.slice(-10)));else localStorage.removeItem(PUSHQ_KEY);}catch(e){}}
+function pushQAdd(it){it.n=(it.n||0)+1;if(it.n>5||Date.now()-it.ts>12*3600000)return;var q=pushQGet().filter(function(x){return !(x.ts===it.ts&&x.t===it.t);});q.push(it);pushQSet(q);}
+var _pushQBusy=false;
+function pushQFlush(){
+  if(_pushQBusy||!ATH_TOKEN||isCoach||PD_DEMO||!navigator.onLine)return;var q=pushQGet();if(!q.length)return;
+  _pushQBusy=true;pushQSet([]);
+  q.forEach(function(it){if(Date.now()-it.ts<=12*3600000)notifyCoach(null,null,null,it);});
+  setTimeout(function(){_pushQBusy=false;},3000);
+}
+document.addEventListener('visibilitychange',function(){if(!document.hidden){try{pushQFlush();}catch(e){}}});
+window.addEventListener('online',function(){try{pushQFlush();}catch(e){}});
 async function testPush(){
   var btn=document.getElementById('push-test-btn');
   if(btn){btn.disabled=true;btn.textContent=tr('Enviando...');}
@@ -14289,6 +14317,42 @@ function progCoachLine(res){
 /* Sesión en vivo: mejor marca anterior de un ejercicio (para la tilde dorada) */
 function progBestBefore(pid,k,name){var idx=(LVS._pidx&&LVS._pidx[pid])||((LVS._pidx||(LVS._pidx={}))[pid]=progIndex(pid));var h=(idx[lbpNorm(name)]||[]).filter(function(x){return x.k!==k&&progBefore(x,k);});return h.length?Math.max.apply(null,h.map(function(x){return x.top;})):null;}
 
+
+/* ===================== ¿LE LLEGAN AL PROFE LOS AVISOS DE SUS ALUMNOS? =====================
+   Se revisa sola cada vez que el profe abre la app:
+   1) que la función send-push acepte llamadas de alumnos (sin cuenta). Si "Verify JWT" quedó prendido
+      (pasa al volver a publicar la función), Supabase las rechaza y no llega ningún aviso de alumnos.
+   2) que este dispositivo tenga los avisos permitidos.
+   Si algo falla, aparece un aviso arriba del panel con qué hacer. */
+var PUSHH={st:null,why:'',hide:false};
+async function coachPushHealth(){
+  if(!isCoach||PD_DEMO)return;
+  var why='';
+  try{
+    var r=await fetch(SUPABASE_URL+'/functions/v1/send-push',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY},body:JSON.stringify({to:'health'})});
+    if(r.status===401||r.status===403)why='jwt';
+    else if(r.status===404)why='nofn';
+    else if(r.ok){var j=null;try{j=await r.json();}catch(e){}if(j&&j.ok&&(!j.secret||!j.vapid))why='cfg';}
+  }catch(e){/* sin conexión: no decimos nada */}
+  if(!why){try{if(pushSupported()&&Notification.permission==='denied')why='denied';else if(pushSupported()&&Notification.permission==='default'&&!(/iPad|iPhone|iPod/.test(navigator.userAgent)&&!isStandalone()))why='off';}catch(e){}}
+  PUSHH.st=why?'bad':'ok';PUSHH.why=why;pushHealthRender();
+}
+function pushHealthRender(){
+  var old=document.getElementById('pushh-card');if(old)old.remove();
+  if(PUSHH.st!=='bad'||PUSHH.hide||!isCoach)return;
+  var pv=document.getElementById('panel-view');if(!pv)return;
+  var T={jwt:['Los avisos de tus alumnos no te están llegando','La función de avisos quedó con “Verify JWT” prendido (suele pasar al volver a publicarla). En Supabase → Edge Functions → send-push → Details, apagá “Verify JWT” y guardá.'],
+    nofn:['Los avisos de tus alumnos no te están llegando','No se encuentra la función “send-push” en Supabase. Hay que volver a publicarla.'],
+    cfg:['Los avisos de tus alumnos no te están llegando','A la función de avisos le faltan las claves (VAPID o la clave secreta). Revisá los Secrets de la función en Supabase.'],
+    denied:['Este dispositivo tiene los avisos bloqueados','Activalos desde los ajustes del dispositivo para que te lleguen los avisos de tus alumnos.'],
+    off:['Activá los avisos en este dispositivo','Así te llega al instante cuando un alumno termina, reporta una molestia o te escribe.']}[PUSHH.why];
+  if(!T)return;
+  var btn=PUSHH.why==='off'?'<button type="button" class="pushh-btn" onclick="enablePush().then(function(){coachPushHealth();})">'+tr('Activar avisos')+'</button>':'';
+  var el=document.createElement('div');el.id='pushh-card';el.className='pushh-card'+(PUSHH.why==='off'?' soft':'');
+  el.innerHTML='<i>'+EI('warn')+'</i><div><b>'+tr(T[0])+'</b><small>'+tr(T[1])+'</small>'+btn+'</div><button type="button" class="pushh-x" aria-label="'+tr('Cerrar')+'" onclick="PUSHH.hide=true;pushHealthRender();">×</button>';
+  pv.insertBefore(el,pv.firstChild);
+}
+(function(){var _rp=renderPanel;renderPanel=function(){var r=_rp.apply(this,arguments);try{pushHealthRender();}catch(e){}return r;};})();
 /* ===================== MENÚ LATERAL: tarjeta "Hoy", botón "+" y perfil ===================== */
 function sideTodayStats(){
   var today=isoToday(),sched=0,done=0,urg=0,chk=0,unread=0;
@@ -14592,6 +14656,15 @@ function teamBanner(){
 }
 
 /* ===== i18n: claves nuevas y correcciones (revisión nov-2026) ===== */
+STATIC_I18N["Los avisos de tus alumnos no te están llegando"]=STATIC_I18N["Los avisos de tus alumnos no te están llegando"]||["Your athletes’ notifications aren’t reaching you", "Gli avvisi dei tuoi atleti non ti arrivano"];
+STATIC_I18N["La función de avisos quedó con “Verify JWT” prendido (suele pasar al volver a publicarla). En Supabase → Edge Functions → send-push → Details, apagá “Verify JWT” y guardá."]=STATIC_I18N["La función de avisos quedó con “Verify JWT” prendido (suele pasar al volver a publicarla). En Supabase → Edge Functions → send-push → Details, apagá “Verify JWT” y guardá."]||["The notifications function has “Verify JWT” turned on (this often happens after re-publishing it). In Supabase → Edge Functions → send-push → Details, turn “Verify JWT” off and save.", "La funzione degli avvisi ha “Verify JWT” attivo (succede spesso dopo averla ripubblicata). In Supabase → Edge Functions → send-push → Details, disattiva “Verify JWT” e salva."];
+STATIC_I18N["No se encuentra la función “send-push” en Supabase. Hay que volver a publicarla."]=STATIC_I18N["No se encuentra la función “send-push” en Supabase. Hay que volver a publicarla."]||["The “send-push” function can’t be found in Supabase. It needs to be published again.", "La funzione “send-push” non si trova in Supabase. Va ripubblicata."];
+STATIC_I18N["A la función de avisos le faltan las claves (VAPID o la clave secreta). Revisá los Secrets de la función en Supabase."]=STATIC_I18N["A la función de avisos le faltan las claves (VAPID o la clave secreta). Revisá los Secrets de la función en Supabase."]||["The notifications function is missing its keys (VAPID or the secret key). Check the function’s Secrets in Supabase.", "Alla funzione degli avvisi mancano le chiavi (VAPID o la chiave segreta). Controlla i Secrets della funzione in Supabase."];
+STATIC_I18N["Este dispositivo tiene los avisos bloqueados"]=STATIC_I18N["Este dispositivo tiene los avisos bloqueados"]||["Notifications are blocked on this device", "Gli avvisi sono bloccati su questo dispositivo"];
+STATIC_I18N["Activalos desde los ajustes del dispositivo para que te lleguen los avisos de tus alumnos."]=STATIC_I18N["Activalos desde los ajustes del dispositivo para que te lleguen los avisos de tus alumnos."]||["Turn them on in the device settings so your athletes’ notifications reach you.", "Attivali dalle impostazioni del dispositivo per ricevere gli avvisi dei tuoi atleti."];
+STATIC_I18N["Activá los avisos en este dispositivo"]=STATIC_I18N["Activá los avisos en este dispositivo"]||["Turn on notifications on this device", "Attiva gli avvisi su questo dispositivo"];
+STATIC_I18N["Así te llega al instante cuando un alumno termina, reporta una molestia o te escribe."]=STATIC_I18N["Así te llega al instante cuando un alumno termina, reporta una molestia o te escribe."]||["So you know instantly when an athlete finishes, reports discomfort or messages you.", "Così sai subito quando un atleta finisce, segnala un fastidio o ti scrive."];
+STATIC_I18N["Activar avisos"]=STATIC_I18N["Activar avisos"]||["Turn on notifications", "Attiva gli avvisi"];
 STATIC_I18N["Bloque"]=STATIC_I18N["Bloque"]||["Block", "Blocco"];
 STATIC_I18N["Biblioteca base"]=STATIC_I18N["Biblioteca base"]||["Base library", "Libreria base"];
 STATIC_I18N["Doble toque para renombrar"]=STATIC_I18N["Doble toque para renombrar"]||["Double-tap to rename", "Doppio tocco per rinominare"];
