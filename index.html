@@ -1530,6 +1530,14 @@ html[data-theme="papel"] .pw-d i{background:rgba(20,22,26,0.05);}
 .exmv-it span{flex:1;min-width:0;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:0.03em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .exmv-it em{font-style:normal;font-size:12px;color:var(--muted2);}
 .exmv-e{padding:12px 13px;font-size:13px;color:var(--muted);}
+/* ── Ajustes móvil: espacio bajo el menú inferior + escalas numéricas en una sola línea ── */
+#screen-plan,#screen-lib,#screen-week,#screen-msg,#screen-summary,#screen-profile,#screen-ajustes,#screen-pdmethod,#screen-draft,#screen-programs,#screen-progedit,#screen-chat,#screen-tests,#screen-videos,#screen-groups,#screen-team,#screen-profes,#screen-templates{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))!important;}
+@media (max-width:600px){
+  .rpe-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;flex-wrap:nowrap;}
+  .rpe-btn{width:auto;min-width:0;height:32px;padding:0;font-size:14px;border-radius:7px;}
+  #screen-weekly div:has(>button[onclick^="setWkRating"]){flex-wrap:nowrap!important;gap:4px!important;}
+  #screen-weekly button[onclick^="setWkRating"]{flex:1 1 0;min-width:0;width:auto!important;max-width:34px;height:auto!important;aspect-ratio:1/1;padding:0;font-size:13px!important;}
+}
 </style>
 </head>
 <body>
