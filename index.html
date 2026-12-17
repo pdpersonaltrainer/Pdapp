@@ -638,6 +638,32 @@ html.dragging-ex ::-moz-selection{background:transparent;}
 @media (min-width:1500px){.pnl-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
 #pd-top{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(var(--tabh,calc(env(safe-area-inset-bottom,0px) + 8px)) + 14px + var(--vvfix,0px));z-index:440;width:46px;height:46px;border-radius:50%;border:1px solid var(--border2);background:var(--s2);color:var(--mob);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,0.45);cursor:pointer;opacity:0;transform:translateY(14px) scale(.9);pointer-events:none;transition:opacity .22s ease,transform .22s ease;}
 #pd-top.show{opacity:1;transform:none;pointer-events:auto;}
+/* ===== Calendario propio (reemplaza el selector nativo de iOS/Android) ===== */
+#pdc-ov{position:fixed;inset:0;z-index:10050;background:rgba(0,0,0,0.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:18px;}
+#pdc-ov.open{display:flex;}
+#pdc{width:100%;max-width:340px;background:var(--s1);border:1px solid var(--border2);border-top:3px solid var(--mob);border-radius:18px;padding:14px 14px 12px;box-shadow:0 24px 60px rgba(0,0,0,0.6);animation:pdcIn .16s ease;}
+@keyframes pdcIn{from{transform:translateY(8px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.pdc-h{display:flex;align-items:center;gap:6px;margin-bottom:10px;}
+.pdc-m{flex:1;font-family:'Barlow Condensed',sans-serif;font-size:21px;font-weight:800;letter-spacing:0.03em;text-transform:uppercase;color:var(--text);padding-left:4px;}
+.pdc-nav{width:38px;height:38px;border-radius:11px;border:1px solid var(--border2);background:var(--s2);color:var(--mob);font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.pdc-nav:disabled{opacity:.3;cursor:default;}
+.pdc-g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.pdc-wd{text-align:center;font-size:10.5px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted2);padding:4px 0 6px;}
+.pdc-d{aspect-ratio:1;max-height:44px;border:none;background:none;border-radius:12px;color:var(--text);font-family:'Barlow',sans-serif;font-size:15.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative;}
+.pdc-d:hover{background:var(--s2);}
+.pdc-d.we{color:var(--muted);}
+.pdc-d.td{box-shadow:inset 0 0 0 2px var(--mob);color:var(--mob);font-weight:800;}
+.pdc-d.td::after{content:'';position:absolute;bottom:5px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--mob);}
+.pdc-d.sel{background:var(--mob);color:#0a0b0e;font-weight:800;box-shadow:0 4px 14px rgba(168,224,99,0.35);}
+.pdc-d.sel::after{background:#0a0b0e;}
+.pdc-d:disabled{opacity:.22;cursor:default;background:none;}
+.pdc-f{display:flex;gap:8px;margin-top:12px;}
+.pdc-b{flex:1;padding:11px 8px;border-radius:12px;border:1px solid var(--border2);background:var(--s2);color:var(--text);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;}
+.pdc-b.today{color:var(--mob);border-color:rgba(168,224,99,0.45);}
+.pdc-b.clr{flex:0 0 auto;color:var(--muted);}
+input[type="date"][data-pdc]{cursor:pointer;caret-color:transparent;}
+input[type="date"][data-pdc]::-webkit-calendar-picker-indicator{display:none;}
+
 .pnl-stat{flex:1;background:var(--s2);border:1px solid var(--border2);border-radius:var(--rsm);padding:11px 8px;text-align:center;}
 .pnl-stat-n{font-family:'Barlow Condensed',sans-serif;font-size:25px;font-weight:800;line-height:1;color:var(--text);}
 .pnl-stat-l{font-size:9.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted2);margin-top:4px;}
@@ -2977,7 +3003,7 @@ var profilePhotoData=null;
 var TRAINER_ID=null;
 var PLAYER_MODE=false;
 /* ===== AUTO-ACTUALIZACIÓN ===== */
-var APP_VERSION='20261216-1';
+var APP_VERSION='20261217-1';
 (function(){
   try{
     setTimeout(function(){
@@ -5956,6 +5982,54 @@ function pdCountUpIn(root,key,minFs){
   });
 }
 var PNL_F='all',PNL_STEP=12,PNL_N=12;
+
+/* ===== Calendario propio para TODOS los campos de fecha =====
+   Los <input type="date"> quedan readonly (así iOS/Android no abren su selector) y al tocarlos
+   se abre este calendario con los colores de la app. Al elegir, se setea .value y se disparan
+   input/change como si lo hubiera cambiado el usuario, así todo el código existente sigue igual. */
+var PDC={el:null,y:0,m:0,inp:null};
+function pdcLoc(){return LANG==='en'?'en-GB':(LANG==='it'?'it-IT':'es-AR');}
+function pdcIso(y,m,d){return y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');}
+function pdcArm(root){try{(root||document).querySelectorAll('input[type="date"]:not([data-pdc])').forEach(function(i){i.setAttribute('data-pdc','1');i.readOnly=true;i.setAttribute('inputmode','none');});}catch(e){}}
+function pdcOpen(inp){
+  if(!inp||inp.disabled)return;
+  try{inp.blur();}catch(e){}
+  PDC.inp=inp;var v=inp.value||'',t=isoToday(),b=(/^\d{4}-\d{2}-\d{2}$/.test(v)?v:t);
+  PDC.y=+b.slice(0,4);PDC.m=+b.slice(5,7)-1;
+  if(!PDC.el){var ov=document.createElement('div');ov.id='pdc-ov';ov.innerHTML='<div id="pdc" role="dialog" aria-modal="true"></div>';
+    ov.addEventListener('click',function(e){if(e.target===ov)pdcClose();});document.body.appendChild(ov);PDC.el=ov;
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&PDC.el.classList.contains('open'))pdcClose();});}
+  pdcRender();PDC.el.classList.add('open');
+}
+function pdcClose(){if(PDC.el)PDC.el.classList.remove('open');PDC.inp=null;}
+function pdcNav(d){PDC.m+=d;if(PDC.m<0){PDC.m=11;PDC.y--;}if(PDC.m>11){PDC.m=0;PDC.y++;}pdcRender();}
+function pdcRender(){
+  var inp=PDC.inp;if(!inp)return;var y=PDC.y,m=PDC.m,t=isoToday(),sel=inp.value||'',mn=inp.min||'',mx=inp.max||'';
+  var mt='';try{mt=new Intl.DateTimeFormat(pdcLoc(),{month:'long',year:'numeric'}).format(new Date(y,m,1,12));}catch(e){mt=(m+1)+'/'+y;}
+  mt=mt.replace(/\s+de\s+/,' ');
+  var wd=[];try{var f=new Intl.DateTimeFormat(pdcLoc(),{weekday:'short'});for(var i=0;i<7;i++)wd.push(f.format(new Date(2024,0,1+i,12)).replace('.','').slice(0,3));}catch(e){wd=['L','M','X','J','V','S','D'];}
+  var first=(new Date(y,m,1,12).getDay()+6)%7,days=new Date(y,m+1,0).getDate();
+  var prevOk=!mn||pdcIso(y,m,1)>mn,nextOk=!mx||pdcIso(y,m,days)<mx;
+  var h='<div class="pdc-h"><div class="pdc-m">'+mt+'</div><button type="button" class="pdc-nav" onclick="pdcNav(-1)" aria-label="prev"'+(prevOk?'':' disabled')+'>‹</button><button type="button" class="pdc-nav" onclick="pdcNav(1)" aria-label="next"'+(nextOk?'':' disabled')+'>›</button></div><div class="pdc-g">';
+  wd.forEach(function(w){h+='<div class="pdc-wd">'+w+'</div>';});
+  for(var i=0;i<first;i++)h+='<div></div>';
+  for(var d=1;d<=days;d++){var iso=pdcIso(y,m,d),dow=(first+d-1)%7,off=(mn&&iso<mn)||(mx&&iso>mx);
+    h+='<button type="button" class="pdc-d'+(dow>=5?' we':'')+(iso===t?' td':'')+(iso===sel?' sel':'')+'"'+(off?' disabled':'')+' onclick="pdcPick(\''+iso+'\')">'+d+'</button>';}
+  h+='</div><div class="pdc-f">';
+  if(inp.value&&!inp.required&&inp.id!=='dup-date'&&inp.id!=='move-date')h+='<button type="button" class="pdc-b clr" onclick="pdcPick(\'\')">'+tr('Borrar')+'</button>';
+  h+='<button type="button" class="pdc-b" onclick="pdcClose()">'+tr('Cancelar')+'</button><button type="button" class="pdc-b today" onclick="pdcToday()">'+tr('Hoy')+'</button></div>';
+  document.getElementById('pdc').innerHTML=h;
+}
+function pdcToday(){var t=isoToday(),i=PDC.inp;if(!i)return;if((i.min&&t<i.min)||(i.max&&t>i.max)){PDC.y=+t.slice(0,4);PDC.m=+t.slice(5,7)-1;pdcRender();return;}pdcPick(t);}
+function pdcPick(iso){var i=PDC.inp;if(!i)return;pdcClose();if(i.value===iso)return;i.value=iso;
+  try{i.dispatchEvent(new Event('input',{bubbles:true}));}catch(e){}try{i.dispatchEvent(new Event('change',{bubbles:true}));}catch(e){}}
+(function(){
+  function hit(e){var i=e.target&&e.target.closest?e.target.closest('input[type="date"]'):null;if(!i||i.disabled)return null;if(!i.hasAttribute('data-pdc'))pdcArm(i.parentNode||document);return i;}
+  document.addEventListener('click',function(e){var i=hit(e);if(!i)return;e.preventDefault();pdcOpen(i);},true);
+  document.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var i=hit(e);if(!i)return;e.preventDefault();pdcOpen(i);},true);
+  function go(){pdcArm(document);try{new MutationObserver(function(ms){for(var k=0;k<ms.length;k++){if(ms[k].addedNodes&&ms[k].addedNodes.length){pdcArm(document);break;}}}).observe(document.body,{childList:true,subtree:true});}catch(e){}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
 /* El botón "volver arriba" se apoya ENCIMA de la barra de pestañas cuando está visible (antes la tapaba en el celu) */
 function pdTabH(){try{var t=document.getElementById('app-tabs'),r=document.documentElement;
   var vis=t&&!t.classList.contains('hidden')&&getComputedStyle(t).display!=='none'&&!r.classList.contains('kb-open');
@@ -8348,7 +8422,7 @@ function openDuplicateModal(){
   var opts=PLAYERS.map(function(pp){return '<option value="'+pp.id+'"'+(pp.id===currentPlayerId?' selected':'')+'>'+pp.name+(pp.id===currentPlayerId?' ('+tr('este alumno')+')':'')+'</option>';}).join('');
   var gOpts=(GROUPS||[]).map(function(g){var n=PLAYERS.filter(function(x){return x.group_id===g.id;}).length;return n?'<option value="g:'+g.id+'">'+tr('Grupo')+': '+String(g.name||'').replace(/</g,'&lt;')+' ('+n+' '+tr(n===1?'alumno':'alumnos')+')</option>':'';}).join('');
   DUP_SEL=[currentPlayerId];dupPickSync();
-  document.getElementById('dup-date').value=addDaysISO(curDate,7);
+  document.getElementById('dup-date').value=isoToday();
   updateDupInfo();
   document.getElementById('modal-duplicate').classList.add('open');
 }
@@ -14788,6 +14862,7 @@ function teamBanner(){
 }
 
 /* ===== i18n: claves nuevas y correcciones (revisión nov-2026) ===== */
+STATIC_I18N["Borrar"]=STATIC_I18N["Borrar"]||["Clear","Cancella"];
 STATIC_I18N["Día de descanso"]=["Rest day","Giorno di riposo"];
 STATIC_I18N["Descanso planificado"]=["Planned rest","Riposo programmato"];
 STATIC_I18N["Hoy toca recuperar."]=["Today is for recovery.","Oggi si recupera."];
