@@ -641,6 +641,17 @@ html.dragging-ex ::-moz-selection{background:transparent;}
 .pr-run-hint{display:block;width:100%;margin:-8px 0 14px;padding:9px 12px;border-radius:10px;border:1px dashed rgba(168,224,99,0.4);background:rgba(168,224,99,0.05);color:var(--muted);font-family:'Barlow',sans-serif;font-size:12.5px;text-align:left;cursor:pointer;line-height:1.35;}
 .pr-run-hint b{color:var(--mob);white-space:nowrap;}
 .rn-pace{font-size:11.5px;color:var(--muted);white-space:nowrap;align-self:center;}
+.rs{margin-top:8px;display:flex;flex-direction:column;gap:6px;}
+.rs-row{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:11px;background:var(--s2);border-left:3px solid var(--rc);}
+.rs-n{flex:none;width:20px;height:20px;border-radius:50%;background:var(--rc);color:#0a0b0e;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.rs-t{flex:1;min-width:0;font-size:14px;color:var(--text);line-height:1.35;}
+.rs-t b{font-weight:800;}
+.rs-s{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.rs-tot{font-size:12.5px;color:var(--muted);padding:2px 2px 0;}
+.rs-tot b{color:var(--text);}
+.rl-grp+.rl-grp{margin-top:10px;}
+.rl-gh{font-size:12px;color:var(--muted);margin-bottom:6px;}
+.rl-gh b{color:var(--text);}
 .rl{margin-top:10px;padding:10px 11px;border-radius:12px;background:rgba(0,0,0,0.18);border:1px solid var(--border);}
 .rl-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;font-size:12px;color:var(--muted);margin-bottom:8px;}
 .rl-h>b{font-size:10.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted2);}
@@ -3020,7 +3031,7 @@ var profilePhotoData=null;
 var TRAINER_ID=null;
 var PLAYER_MODE=false;
 /* ===== AUTO-ACTUALIZACIÓN ===== */
-var APP_VERSION='20261218-1';
+var APP_VERSION='20261218-2';
 (function(){
   try{
     setTimeout(function(){
@@ -7772,14 +7783,14 @@ function renderBlock(b,bi,wIdx,dIdx){
   if(b.t==='cam'){
     var pasH='',intH='';
     if(b.campo){var pas=b.campo.pasadas||[];var inter=b.campo.intermitente||[];pasH=pas.length?'<div class="campo-lbl">Pasadas</div><div class="campo-chips">'+pas.map(function(p){return '<div class="campo-chip">'+p+'</div>';}).join('')+'</div>':'';intH=inter.length?'<div class="campo-lbl" style="margin-top:14px">Intermitente</div><div class="campo-chips">'+inter.map(function(x){return '<div class="campo-chip campo-chip-int">'+x+'</div>';}).join('')+'</div>':'';}
-    var extraH=b.exs&&b.exs.length?b.exs.map(function(e,ei){var lEl=loadCell('cam',wIdx,dIdx,bi,ei,e.l,e.n);var mv=isC?exMoveBtns(wIdx,dIdx,bi,ei,b.exs.length):"";var del=isC?'<button class="ex-del" data-w="'+wIdx+'" data-d="'+dIdx+'" data-b="'+bi+'" data-e="'+ei+'" onclick="event.stopPropagation();delEx(+this.dataset.w,+this.dataset.d,+this.dataset.b,+this.dataset.e)">x</button>':"";return '<div class="exrow"><div class="exdot d-cam"></div><div class="exbody">'+(e.run?'<div class="extext"><div class="exname">'+e.n+'</div><div class="exnote">'+e.d+'</div>'+runExHtml(e,wIdx,dIdx,bi,ei)+'</div>':'<div class="exname">'+e.n+'</div><div class="exnote">'+e.d+'</div>')+'</div><div class="exright">'+lEl+mv+del+'</div></div>';}).join(''):'';
+    var extraH=b.exs&&b.exs.length?b.exs.map(function(e,ei){var lEl=loadCell('cam',wIdx,dIdx,bi,ei,e.run?runShort(e.run):e.l,e.n);var mv=isC?exMoveBtns(wIdx,dIdx,bi,ei,b.exs.length):"";var del=isC?'<button class="ex-del" data-w="'+wIdx+'" data-d="'+dIdx+'" data-b="'+bi+'" data-e="'+ei+'" onclick="event.stopPropagation();delEx(+this.dataset.w,+this.dataset.d,+this.dataset.b,+this.dataset.e)">x</button>':"";return '<div class="exrow"><div class="exdot d-cam"></div><div class="exbody">'+(e.run?'<div class="extext"><div class="exname">'+e.n+'</div>'+(isC&&e.d?'<div class="exnote">'+e.d+'</div>':'')+runExHtml(e,wIdx,dIdx,bi,ei)+'</div>':'<div class="exname">'+e.n+'</div><div class="exnote">'+e.d+'</div>')+'</div><div class="exright">'+lEl+mv+del+'</div></div>';}).join(''):'';
     var addBtn=isC?'<button class="add-ex-btn" data-w="'+wIdx+'" data-d="'+dIdx+'" data-b="'+bi+'" onclick="openPickModal(+this.dataset.w,+this.dataset.d,+this.dataset.b)">+ Agregar ejercicio</button>':'';
     return '<div class="bcard open"><div class="bcard-hdr" onclick="toggleBlock(this)"><div class="bstripe bs-cam"></div><div class="bicon bi-cam">'+BICONS.cam+'</div><div class="binfo">'+(isC?'<div class="btitle" style="cursor:pointer" data-w="'+wIdx+'" data-d="'+dIdx+'" data-b="'+bi+'" data-field="title" onclick="event.stopPropagation();editBlockField(this)">'+b.title+'</div><div class="bsub" style="cursor:pointer" data-w="'+wIdx+'" data-d="'+dIdx+'" data-b="'+bi+'" data-field="sub" onclick="event.stopPropagation();editBlockField(this)">'+b.sub+'</div>':'<div class="btitle">'+b.title+'</div><div class="bsub">'+b.sub+'</div>')+'</div><div class="btoggle">\u203a</div></div>'+delB+'<div class="bbody"><div class="bsep"></div><div class="exlist">'+pasH+intH+(extraH?'<div class="campo-lbl" style="margin-top:14px">Ejercicios</div>'+extraH:'')+addBtn+'</div>'+buildCheckArea(wIdx,dIdx,bi)+'</div></div>';
   }
   /* El alumno ve los videos recién cuando arranca el entrenamiento: antes solo
    tiene el resumen (nombre, series, reps y kg) para no distraerse. */
   var _verVid=isC||draftMode||sessionStarted();
-  var exsH=b.exs.map(function(e,ei){var link=(e.link&&_verVid)?'<button class="exlink" data-u="'+String(e.link).replace(/"/g,'&quot;')+'" data-n="'+String(e.n||'').replace(/"/g,'&quot;')+'" onclick="event.stopPropagation();openVideoModal(this.dataset.u,this.dataset.n)" style="border:0;font:inherit;cursor:pointer;">'+icPlay(11)+TT('verVideo')+'</button>':'';var lEl=loadCell(b.t,wIdx,dIdx,bi,ei,e.l,e.n);var mv=isC?exMoveBtns(wIdx,dIdx,bi,ei,b.exs.length):"";var del=isC?'<button class="ex-del" data-w="'+wIdx+'" data-d="'+dIdx+'" data-b="'+bi+'" data-e="'+ei+'" onclick="event.stopPropagation();delEx(+this.dataset.w,+this.dataset.d,+this.dataset.b,+this.dataset.e)">x</button>':"";var _mt2=_verVid?mediaThumbHtml(e.link,e.img,'exthumb'):'';var thumbH=_mt2?'<span class="exthumb-a" style="cursor:pointer;" data-u="'+String(e.link||'').replace(/"/g,'&quot;')+'" data-n="'+String(e.n||'').replace(/"/g,'&quot;')+'" onclick="event.stopPropagation();openVideoModal(this.dataset.u,this.dataset.n)">'+_mt2+'</span>':'';var _noteH=e.note?'<div class="exnote-coach">'+ICON('pencil')+'<span>'+e.note+'</span></div>':'';return '<div class="exrow"><div class="exdot d-'+b.t+'"></div><div class="exbody">'+thumbH+'<div class="extext">'+(!isC?'<div class="ex-pos">'+tr(String(b.title||'').replace(/<[^>]*>/g,''))+' · '+tr('Ejercicio')+' '+(ei+1)+' '+tr('de')+' '+b.exs.length+'</div>':'')+'<div class="exname">'+e.n+'</div><div class="exnote">'+e.d+'</div>'+runExHtml(e,wIdx,dIdx,bi,ei)+(e.run?'':setsTableHtml(e,bi,ei))+_noteH+exVidRow(link,e,bi,ei)+'</div></div><div class="exright">'+lEl+mv+del+'</div></div>';}).join('');
+  var exsH=b.exs.map(function(e,ei){var link=(e.link&&_verVid)?'<button class="exlink" data-u="'+String(e.link).replace(/"/g,'&quot;')+'" data-n="'+String(e.n||'').replace(/"/g,'&quot;')+'" onclick="event.stopPropagation();openVideoModal(this.dataset.u,this.dataset.n)" style="border:0;font:inherit;cursor:pointer;">'+icPlay(11)+TT('verVideo')+'</button>':'';var lEl=loadCell(b.t,wIdx,dIdx,bi,ei,e.run?runShort(e.run):e.l,e.n);var mv=isC?exMoveBtns(wIdx,dIdx,bi,ei,b.exs.length):"";var del=isC?'<button class="ex-del" data-w="'+wIdx+'" data-d="'+dIdx+'" data-b="'+bi+'" data-e="'+ei+'" onclick="event.stopPropagation();delEx(+this.dataset.w,+this.dataset.d,+this.dataset.b,+this.dataset.e)">x</button>':"";var _mt2=_verVid?mediaThumbHtml(e.link,e.img,'exthumb'):'';var thumbH=_mt2?'<span class="exthumb-a" style="cursor:pointer;" data-u="'+String(e.link||'').replace(/"/g,'&quot;')+'" data-n="'+String(e.n||'').replace(/"/g,'&quot;')+'" onclick="event.stopPropagation();openVideoModal(this.dataset.u,this.dataset.n)">'+_mt2+'</span>':'';var _noteH=e.note?'<div class="exnote-coach">'+ICON('pencil')+'<span>'+e.note+'</span></div>':'';return '<div class="exrow"><div class="exdot d-'+b.t+'"></div><div class="exbody">'+thumbH+'<div class="extext">'+(!isC?'<div class="ex-pos">'+tr(String(b.title||'').replace(/<[^>]*>/g,''))+' · '+tr('Ejercicio')+' '+(ei+1)+' '+tr('de')+' '+b.exs.length+'</div>':'')+'<div class="exname">'+e.n+'</div>'+((e.run&&!isC)||!e.d?'':'<div class="exnote">'+e.d+'</div>')+runExHtml(e,wIdx,dIdx,bi,ei)+(e.run?'':setsTableHtml(e,bi,ei))+_noteH+exVidRow(link,e,bi,ei)+'</div></div><div class="exright">'+lEl+mv+del+'</div></div>';}).join('');
   var addBtn=isC?'<button class="add-ex-btn" data-w="'+wIdx+'" data-d="'+dIdx+'" data-b="'+bi+'" onclick="openPickModal(+this.dataset.w,+this.dataset.d,+this.dataset.b)">+ Agregar ejercicio</button>':'';
   return '<div class="bcard open"><div class="bcard-hdr" onclick="toggleBlock(this)"><div class="bstripe bs-'+b.t+'"></div><div class="bicon bi-'+b.t+'">'+BICONS[b.t]+'</div><div class="binfo">'+(isC?'<div class="btitle" style="cursor:pointer" data-w="'+wIdx+'" data-d="'+dIdx+'" data-b="'+bi+'" data-field="title" onclick="event.stopPropagation();editBlockField(this)">'+b.title+'</div><div class="bsub" style="cursor:pointer" data-w="'+wIdx+'" data-d="'+dIdx+'" data-b="'+bi+'" data-field="sub" onclick="event.stopPropagation();editBlockField(this)">'+b.sub+'</div>':'<div class="btitle">'+b.title+'</div><div class="bsub">'+b.sub+'</div>')+'</div><div class="btoggle">\u203a</div></div>'+delB+'<div class="bbody"><div class="bsep"></div><div class="exlist">'+exsH+addBtn+'</div>'+buildCheckArea(wIdx,dIdx,bi)+'</div></div>';
 }
@@ -9520,17 +9531,23 @@ function runLapsHtml(e,w,d,b,ei,ref){
   var L=runLogList(e.run);if(!L.length)return '';
   var hasT=L.some(function(o){return runTarget(o.q.s,ref);});
   var rt=runRtGet(w,d,b,ei),done=0,sum=0,tsum=0,tn=0;
-  var multi=L.some(function(o){return o.q.sets>1;});
-  var cells=L.map(function(o,i){var q=o.q,tg=runTarget(q.s,ref),t=rt[i];
-    if(t>0){done++;sum+=t;if(tg){tsum+=tg;tn++;}}
-    var lb=q.reps?(multi?'S'+q.set+'·':'')+q.rep:String(i+1);
-    var df=t>0&&tg?Math.round((t-tg)*10)/10:null;
-    return '<div class="rl-c '+runLapCls(t,tg)+'"><span class="rl-l">'+lb+'</span>'
-      +'<input class="rl-in" type="text" inputmode="decimal" autocomplete="off" value="'+(t>0?runLapFmt(t):'')+'" placeholder="'+(tg?runClock(tg):'0:00')+'" data-w="'+w+'" data-d="'+d+'" data-b="'+b+'" data-e="'+ei+'" data-i="'+i+'" onchange="runLapIn(this)" onclick="event.stopPropagation()">'
-      +(df!=null?'<span class="rl-d">'+(df>0?'+':'')+String(df).replace('.',LANG==='en'?'.':',')+'s</span>':'')+'</div>';}).join('');
+  /* agrupar por tramo (mismo objeto de tramo = mismas pasadas) respetando el orden */
+  var G=[],gm=[];
+  L.forEach(function(o,i){var gi=gm.indexOf(o.q.s);if(gi<0){gm.push(o.q.s);G.push({s:o.q.s,its:[]});gi=G.length-1;}G[gi].its.push({o:o,i:i});});
+  var body=G.map(function(g){
+    var tg=runTarget(g.s,ref),multi=g.its.some(function(x){return x.o.q.sets>1;});
+    var gh='<div class="rl-gh"><b>'+runEsc(runDose(g.s))+'</b>'+(tg?' · '+tr('objetivo')+' <b>'+runClock(tg)+'</b>':'')+'</div>';
+    var cells=g.its.map(function(x,n){var q=x.o.q,i=x.i,t=rt[i];
+      if(t>0){done++;sum+=t;if(tg){tsum+=tg;tn++;}}
+      var lb=multi&&q.reps?(tr('S')+q.set+'·'+q.rep):String(n+1);
+      var df=t>0&&tg?Math.round((t-tg)*10)/10:null;
+      return '<div class="rl-c '+runLapCls(t,tg)+'"><span class="rl-l">'+lb+'</span>'
+        +'<input class="rl-in" type="text" inputmode="decimal" autocomplete="off" value="'+(t>0?runLapFmt(t):'')+'" placeholder="—" data-w="'+w+'" data-d="'+d+'" data-b="'+b+'" data-e="'+ei+'" data-i="'+i+'" onchange="runLapIn(this)" onclick="event.stopPropagation()">'
+        +(df!=null?'<span class="rl-d">'+(df>0?'+':'')+String(df).replace('.',LANG==='en'?'.':',')+'s</span>':'')+'</div>';}).join('');
+    return '<div class="rl-grp">'+(G.length>1||tg?gh:'')+'<div class="rl-g">'+cells+'</div></div>';}).join('');
   var avg=done?sum/done:0;
   var head='<div class="rl-h"><b>'+tr('Tiempos por pasada')+'</b><span>'+(done?tr('Promedio')+' <b>'+runLapFmt(avg)+'</b>'+(tn?' · '+tr('objetivo')+' '+runLapFmt(tsum/tn):''):(hasT?tr('Anotá tu tiempo en cada pasada'):tr('Anotá el tiempo de cada pasada')))+'</span></div>';
-  return '<div class="rl" onclick="event.stopPropagation()">'+head+'<div class="rl-g">'+cells+'</div></div>';
+  return '<div class="rl" onclick="event.stopPropagation()">'+head+body+'</div>';
 }
 function runKName(k){return tr((RUN_K[k]||RUN_K.run).n);}
 function runRoundM(x){return x<60?Math.round(x):Math.round(x/5)*5;}
@@ -9589,7 +9606,7 @@ function runShort(run){
     var S=+it.sets||1;
     return (S>1?S+' '+tr('series')+' · ':'')+(it.mode==='t'&&+it.tt>0?runFmtT(it.tt)+' '+tr('de')+' (':(+it.x||1)+'×(')+(it.steps||[]).map(runDose).join('/')+')';
   }).join(' + ')+(run&&+run.tt>0?' · '+runFmtT(run.tt):'');
-  if(s.length>38){var tot=runTotals(run,null);s=items.length+' '+tr('bloques')+' · ≈'+runFmtT(Math.round(tot.sec/60)*60);}
+  if(s.length>38){var tot=runTotals(run,null);s=(tot.est?'≈':'')+runFmtT(Math.round(tot.sec/60)*60)+(tot.m?' · '+tot.m+' m':'');}
   return s;
 }
 function runTotals(run,ref){
@@ -9619,10 +9636,34 @@ function runHasVam(run){var r=false;(run&&run.items||[]).forEach(function(it){(i
 function runEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 
 /* --- en la sesión: barra de colores, resumen, metros individuales y botón del timer --- */
+/* Vista del alumno: la carrera en pasos, un renglón por parte */
+function runStepsHtml(run,ref){
+  var items=(run&&run.items)||[];var n=0;
+  var rows=items.map(function(it){
+    var c,ttl,sub='';
+    if(!it.g){if(!(+it.v>0))return '';c=(RUN_K[it.k]||RUN_K.run).c;
+      var lbl=runKName(it.k),iv=runInt(it);
+      ttl='<b>'+runEsc(runDose(it))+'</b> '+runEsc(lbl.toLowerCase())+(iv?' · '+runEsc(iv):'');}
+    else{var st=(it.steps||[]).filter(function(x){return +x.v>0;});if(!st.length)return '';
+      var easy=function(x){return x.k==='rest'||x.k==='walk'||x.k==='jog';};
+      var wk=st.filter(function(x){return !easy(x);}),rs=st.filter(easy);if(!wk.length){wk=st;rs=[];}
+      c=(RUN_K[wk[0].k]||RUN_K.run).c;
+      var S=+it.sets||1;
+      var main=wk.map(function(x){var iv=runInt(x);return runEsc(runDose(x))+(x.k!=='pas'?' '+runEsc(runKName(x.k).toLowerCase()):'')+(iv?' '+runEsc(iv):'');}).join(' + ');
+      var rep=it.mode==='t'&&+it.tt>0?runFmtT(it.tt)+' '+tr('de')+' ':(+it.x||1)+' × ';
+      ttl='<b>'+(S>1?S+' '+tr('series')+' '+tr('de')+' ':'')+rep+'</b>'+main;
+      var subs=rs.map(function(x){return (x.k==='rest'?tr('pausa'):runKName(x.k).toLowerCase())+' '+runDose(x);});
+      if(S>1&&+it.sr>0)subs.push(tr('pausa entre series')+' '+runFmtT(it.sr));
+      sub=subs.join(' · ');}
+    n++;
+    return '<div class="rs-row" style="--rc:'+c+'"><span class="rs-n">'+n+'</span><div class="rs-t"><div>'+ttl+'</div>'+(sub?'<div class="rs-s">'+runEsc(sub)+'</div>':'')+'</div></div>';}).join('');
+  var tot=runTotals(run,ref);
+  return '<div class="rs">'+rows+'<div class="rs-tot">'+tr('Total')+' <b>'+(tot.est?'≈':'')+runFmtT(Math.round(tot.sec))+'</b>'+(tot.m?' · <b>'+tot.m+' m</b>':'')+(run&&+run.tt>0?' · '+tr('durante')+' '+runFmtT(run.tt):'')+'</div></div>';
+}
 function runExHtml(e,w,d,b,ei){
   if(!e||!e.run||!runSeq(e.run).length)return '';
   var p=runPlayer(),ref=runRef(p),tot=runTotals(e.run,ref);
-  var h='<div class="rn-ex">'+runBarHtml(e.run,ref)+'<div class="rn-ex-txt">'+runEsc(runSummary(e.run))+' · <b>'+(tot.est?'≈':'')+runFmtT(Math.round(tot.sec))+'</b>'+(tot.m?' · <b>'+(ref?'':'')+tot.m+' m</b>':'')+'</div>';
+  var h='<div class="rn-ex">'+runBarHtml(e.run,ref)+(isCoach?'<div class="rn-ex-txt">'+runEsc(runSummary(e.run))+' · <b>'+(tot.est?'≈':'')+runFmtT(Math.round(tot.sec))+'</b>'+(tot.m?' · <b>'+(ref?'':'')+tot.m+' m</b>':'')+'</div>':runStepsHtml(e.run,ref));
   if(runHasVam(e.run)){
     if(ref){var ls=runIndivLines(e.run,ref);
       h+='<div class="rn-ex-txt" style="margin-top:4px;">'+(isCoach?tr('Metros de')+' '+runEsc(String((p&&p.name)||'').split(' ')[0]):tr('Tus metros'))+' (VAM '+runFmtKmh(ref.vam)+' km/h · '+ref.txt+'): '+ls.join(' · ')+'</div>';}
@@ -14936,6 +14977,8 @@ function teamBanner(){
 }
 
 /* ===== i18n: claves nuevas y correcciones (revisión nov-2026) ===== */
+STATIC_I18N["pausa entre series"]=["rest between sets","recupero tra le serie"];
+STATIC_I18N["S"]=["S","S"];
 STATIC_I18N["Tiempo objetivo"]=["Target time","Tempo obiettivo"];
 STATIC_I18N["Intervalos"]=["Intervals","Intervalli"];
 STATIC_I18N["Tiempos por pasada"]=["Time per rep","Tempi per ripetuta"];
