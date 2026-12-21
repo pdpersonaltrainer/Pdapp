@@ -688,7 +688,7 @@ html.dragging-ex ::-moz-selection{background:transparent;}
 .pdc-b{flex:1;padding:11px 8px;border-radius:12px;border:1px solid var(--border2);background:var(--s2);color:var(--text);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;}
 .pdc-b.today{color:var(--mob);border-color:rgba(168,224,99,0.45);}
 .pdc-b.clr{flex:0 0 auto;color:var(--muted);}
-input[type="date"][data-pdc]{cursor:pointer;caret-color:transparent;}
+input[type="date"][data-pdc]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
 input[type="date"][data-pdc]::-webkit-calendar-picker-indicator{display:none;}
 
 .pnl-stat{flex:1;background:var(--s2);border:1px solid var(--border2);border-radius:var(--rsm);padding:11px 8px;text-align:center;}
@@ -3031,7 +3031,7 @@ var profilePhotoData=null;
 var TRAINER_ID=null;
 var PLAYER_MODE=false;
 /* ===== AUTO-ACTUALIZACIÓN ===== */
-var APP_VERSION='20261218-2';
+var APP_VERSION='20261221-1';
 (function(){
   try{
     setTimeout(function(){
@@ -6053,7 +6053,18 @@ function pdcPick(iso){var i=PDC.inp;if(!i)return;pdcClose();if(i.value===iso)ret
   try{i.dispatchEvent(new Event('input',{bubbles:true}));}catch(e){}try{i.dispatchEvent(new Event('change',{bubbles:true}));}catch(e){}}
 (function(){
   function hit(e){var i=e.target&&e.target.closest?e.target.closest('input[type="date"]'):null;if(!i||i.disabled)return null;if(!i.hasAttribute('data-pdc'))pdcArm(i.parentNode||document);return i;}
-  document.addEventListener('click',function(e){var i=hit(e);if(!i)return;e.preventDefault();pdcOpen(i);},true);
+  /* iOS/iPadOS abre su selector en el momento en que el campo toma el foco (al apoyar el dedo o el
+     puntero), ANTES del click. Por eso se corta el foco en pointerdown/touchstart/mousedown y el
+     calendario propio se abre al soltar. Si igual llegara a tomar foco, se suelta y se abre el propio. */
+  var _tx=0,_ty=0,_tIn=null,_last=0;
+  function openOnce(i){var n=Date.now();if(n-_last<450)return;_last=n;pdcOpen(i);}
+  document.addEventListener('touchstart',function(e){var i=hit(e);if(!i)return;_tIn=i;var t=e.touches[0];_tx=t.clientX;_ty=t.clientY;e.preventDefault();},{capture:true,passive:false});
+  document.addEventListener('touchend',function(e){if(!_tIn)return;var i=_tIn;_tIn=null;var t=e.changedTouches[0];e.preventDefault();if(Math.abs(t.clientX-_tx)<12&&Math.abs(t.clientY-_ty)<12)openOnce(i);},{capture:true,passive:false});
+  document.addEventListener('touchcancel',function(){_tIn=null;},true);
+  document.addEventListener('pointerdown',function(e){if(hit(e))e.preventDefault();},true);
+  document.addEventListener('mousedown',function(e){if(hit(e))e.preventDefault();},true);
+  document.addEventListener('focusin',function(e){var i=e.target;if(i&&i.matches&&i.matches('input[type="date"]')&&!i.disabled){try{i.blur();}catch(_){}openOnce(i);}},true);
+  document.addEventListener('click',function(e){var i=hit(e);if(!i)return;e.preventDefault();openOnce(i);},true);
   document.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var i=hit(e);if(!i)return;e.preventDefault();pdcOpen(i);},true);
   function go(){pdcArm(document);try{new MutationObserver(function(ms){for(var k=0;k<ms.length;k++){if(ms[k].addedNodes&&ms[k].addedNodes.length){pdcArm(document);break;}}}).observe(document.body,{childList:true,subtree:true});}catch(e){}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
@@ -14977,6 +14988,10 @@ function teamBanner(){
 }
 
 /* ===== i18n: claves nuevas y correcciones (revisión nov-2026) ===== */
+STATIC_I18N["SIN CONFIRMAR"]=["UNCONFIRMED","NON CONFERMATA"];
+STATIC_I18N["sin confirmar"]=["unconfirmed","non confermate"];
+STATIC_I18N["por recorrido"]=["by bar travel","per escursione"];
+STATIC_I18N["rodilla tapada en el fondo"]=["knee hidden at the bottom","ginocchio coperto in basso"];
 STATIC_I18N["pausa entre series"]=["rest between sets","recupero tra le serie"];
 STATIC_I18N["S"]=["S","S"];
 STATIC_I18N["Tiempo objetivo"]=["Target time","Tempo obiettivo"];
@@ -15711,7 +15726,7 @@ function mvRep(val,down,up,extra){
     else Object.keys(extra||{}).forEach(function(k){if(k.indexOf('max')===0&&extra[k]>(S.cur[k]==null?-1e9:S.cur[k]))S.cur[k]=extra[k];if(k.indexOf('mn')===0&&extra[k]<(S.cur[k]==null?1e9:S.cur[k]))S.cur[k]=extra[k];});
     if(val>up){
       var ok=(S.cur.min>=25)&&(S.cur.t0==null||(MV.lastTs-S.cur.t0)>=350);
-      if(ok){mvRepDone(S.cur);S.reps.push(S.cur);mvCommitSnap();mvRenderLog();mvUpdSave();}else{S.curSnap=null;S.curScore=null;}
+      if(ok){mvRepDone(S.cur);S.reps.push(S.cur);if(MV.ex==='squat'){try{mvSquatRecheck();}catch(e){}}mvCommitSnap();mvRenderLog();mvUpdSave();}else{S.curSnap=null;S.curScore=null;}
       S.phase='up';S.cur=null;S.y0=null;S.pb=null;
     }
   }
@@ -15733,6 +15748,7 @@ var MV_LEGS=[[23,25,27],[24,26,28]],MV_ARMS=[[11,13,15],[12,14,16]];
 function mvStabilize(L,t,w,h){
   if(!L)return L;
   var st=MV.stab||(MV.stab={f:{},len:{},last:null});
+  st.fz={};
   var sc=Math.max(w,h)||1;
   /* 1) control de largo: si la articulación del medio "estira" un hueso más de un 35% respecto a lo habitual, se usa la posición anterior */
   [MV_LEGS,MV_ARMS].forEach(function(grp){grp.forEach(function(c){
@@ -15745,7 +15761,7 @@ function mvStabilize(L,t,w,h){
     if(bad&&st.last&&st.last[key]){
       /* se reemplaza por la posición anterior, movida junto con los puntos vecinos */
       var pa=st.last[c[0]],pb=st.last[c[2]],pm=st.last[key];
-      if(pa&&pb){var dx=((a.x-pa.x)+(b.x-pb.x))/2,dy=((a.y-pa.y)+(b.y-pb.y))/2;L[key]={x:pm.x+dx,y:pm.y+dy,visibility:Math.min(m.visibility==null?1:m.visibility,0.6)};}
+      if(pa&&pb){var dx=((a.x-pa.x)+(b.x-pb.x))/2,dy=((a.y-pa.y)+(b.y-pb.y))/2;L[key]={x:pm.x+dx,y:pm.y+dy,visibility:Math.min(m.visibility==null?1:m.visibility,0.6)};st.fz[key]=1;}
       rec.miss=(rec.miss||0)+1;
       if(rec.miss>12){rec.a=[];rec.b=[];rec.miss=0;} // si sigue "mal" mucho tiempo, puede que la persona haya cambiado de posición: se vuelve a aprender
     }else{
@@ -16000,7 +16016,7 @@ function mvLimTrack(o){
   var lim=mvLimOf(ex);if(!lim||c.hit)return;
   var hit=false;
   switch(ex+'_'+lim.m){
-    case 'squat_par':hit=o.depth>0;break;
+    case 'squat_par':hit=o.depth>0||(isFinite(o.knee)&&o.knee<=70);break;
     case 'squat_ang':hit=o.knee<=lim.v;break;
     case 'squat_cm':hit=c.dcm!=null&&c.dcm>=lim.v;break;
     case 'bench_ang':hit=o.elbow<=lim.v;break;
@@ -16012,6 +16028,24 @@ function mvLimTrack(o){
   if(hit){c.hit=true;mvFeedback(true);}
 }
 /* al terminar una repetición válida */
+
+/* Sentadilla: una rep no se marca CORTA solo por el ángulo si la medición no es confiable.
+   - Si los hombros bajaron lo mismo (≥90%) que en las reps válidas → es válida ("por recorrido").
+   - Si rodilla/cadera estuvieron tapadas o congeladas en ≥25% de la bajada y no hay con qué comparar → "sin confirmar" (no cuenta como corta).
+   Se recalcula todo cada vez que entra una rep (así la 1ª se corrige cuando aparece una válida después). */
+function mvSquatRecheck(){
+  var R=(MV.S&&MV.S.reps)||[];
+  R.forEach(function(r){if(r.ok0===undefined)r.ok0=r.ok;if(r.sTop!=null&&r.sBot!=null)r.trav=r.sBot-r.sTop;});
+  var good=R.filter(function(r){return r.ok0===true&&r.trav>0;}).map(function(r){return r.trav;}).sort(function(a,b){return a-b;});
+  var ref=good.length?good[Math.floor(good.length/2)]:null;
+  R.forEach(function(r){
+    if(r.ok0!==false)return;
+    var unrel=r.nF>0&&(r.bF||0)/r.nF>=0.25;
+    r.inf=0;r.uns=0;r.ok=false;
+    if(ref&&r.trav>0&&r.trav>=ref*0.9){r.ok=true;r.inf=1;r.kHid=unrel?1:0;return;}
+    if(unrel){r.ok=null;r.uns=1;r.kHid=1;}
+  });
+}
 function mvRepDone(c){
   var S=MV.S,ex=MV.ex,lim=mvLimOf(ex);
   if(ex==='pullup'){if(c.py!=null&&c.ty!=null){var dtp=(c.tt-c.pt)/1000,dyp=c.py-c.ty;if(dtp>0.1&&dyp>0)c.v=dyp/dtp;}delete c.py;delete c.pt;delete c.ty;delete c.tt;}
@@ -16087,6 +16121,7 @@ function mvSay(kind){
   var out=_s(ex,m)||'';var list=(ex==='jump'?m.jumps:m.reps)||[];
   var def=list.filter(function(r){return r.ok!=null;});
   if(def.length){var bad=def.filter(function(r){return r.ok===false;}).length;out+=' · '+(def.length-bad)+' '+tr(ex==='jump'?'válidos':'válidas')+(bad?' · '+bad+' '+tr(ex==='valgus'||list.some(function(r){return r.fr;})?'con valgo':(ex==='jump'?'bajos':'cortas')):'');}
+  var _un=list.filter(function(r){return r.uns;}).length;if(_un)out+=' · '+_un+' '+tr('sin confirmar');
   var vls=list.map(function(r){return r.vl;}).filter(isFinite);if(vls.length)out+=' · '+tr('pérdida máx.')+' '+Math.max.apply(null,vls)+'%';
   return out;};})();
 /* límite y fatiga al pedir video (Prescripción) */
@@ -16168,7 +16203,14 @@ function mvAnalyze(L,t){
     s=mvSide(L);knee=mvEma('knee').push(mvAng(s.H,s.K,s.A));hip=mvEma('hip').push(mvAng(s.S,s.H,s.K));trunk=mvEma('trunk').push(mvVert(s.H,s.S));
     var depth=(s.H.y-s.K.y)/(Math.hypot(s.H.x-s.K.x,s.H.y-s.K.y)||1);
     mvLimTrack({knee:knee,depth:depth,hy:s.H.y,vy:s.S.y,leg:mvLeg(s)});
+    var _kI=S.side==='L'?P.LK:P.RK,_hI=S.side==='L'?P.LH:P.RH,_fz=(MV.stab&&MV.stab.fz)||{};
+    var _bad=!!(_fz[_kI]||_fz[_hI]||s.K.occ||s.H.occ||mvVis(s.K)<0.5||mvVis(s.H)<0.5);
+    if(S.phase==='up'){S._top=(S._top==null||s.S.y<S._top)?s.S.y:S._top;}
     mvRep(knee,140,160,{maxTrunk:trunk,mnHip:hip,maxDepth:depth});
+    /* segunda opinión: cuánto bajan los hombros (la barra). Los hombros casi nunca quedan tapados */
+    if(S.phase==='down'&&S.cur){if(S.cur.sTop==null){S.cur.sTop=S._top!=null?S._top:s.S.y;S._top=null;}
+      S.cur.nF=(S.cur.nF||0)+1;if(_bad)S.cur.bF=(S.cur.bF||0)+1;if(S.cur.sBot==null||s.S.y>S.cur.sBot)S.cur.sBot=s.S.y;}
+    else if(S.phase==='up'&&S._top==null)S._top=s.S.y;
     S.last={knee:knee,hip:hip,trunk:trunk};out.push([s.K,knee],[s.H,hip]);
     mvTrailPush(mvMid(L[P.LS],L[P.RS]),t);
   }else if(ex==='valgus'){
@@ -16494,7 +16536,7 @@ function mvRows(ex,m){
   if(ex==='hjump')return (m.hj||[]).map(function(j,i){var cm=j.cm!=null?j.cm:mvHjCm(j);return [tr('Salto')+' '+(i+1)+(j.side?' · '+mvSideTxt(j.side):''),(cm!=null?mvF0(cm)+' cm':tr('falta calibrar'))];});
   if(ex==='free'&&m.free&&m.free.fr){var g=m.free;return [[tr('Valgo máx.'),[g.vL!=null?tr('izq.')+' '+mvF0(g.vL)+'°':null,g.vR!=null?tr('der.')+' '+mvF0(g.vR)+'°':null].filter(Boolean).join(' · ')]];}
   if(ex==='free'){var f=m.free||{};return f.kL==null?[]:[[tr('Mínimos'),tr('rodilla izq.')+' '+mvF0(f.kL)+'° · '+tr('der.')+' '+mvF0(f.kR)+'° · '+tr('cadera izq.')+' '+mvF0(f.hL)+'° · '+tr('der.')+' '+mvF0(f.hR)+'°']];}
-  return (m.reps||[]).map(function(r,i){return [tr('Rep')+' '+(i+1)+(r.ok===false?' · <b style="color:#ff6b6b">'+tr(ex==='valgus'||r.fr?'CON VALGO':'CORTA')+'</b>':(r.ok===true?' <span style="color:#a8e063">✓</span>':'')),mvRepLine(ex,r)+(r.dcm!=null?' · '+tr('bajó')+' '+mvF0(r.dcm)+' cm':'')+(r.gcm!=null?' · '+tr('rodilla al piso')+' '+mvF0(r.gcm)+' cm':'')+mvVlTxt(r)+((MV.rm&&isFinite(r.v)&&rmCmPerPx())?' · <b style="color:#a8e063">'+(r.v*rmCmPerPx()/100).toFixed(2)+' m/s</b>':'')];});
+  return (m.reps||[]).map(function(r,i){return [tr('Rep')+' '+(i+1)+(r.ok===false?' · <b style="color:#ff6b6b">'+tr(ex==='valgus'||r.fr?'CON VALGO':'CORTA')+'</b>':(r.ok===true?' <span style="color:#a8e063">✓</span>'+(r.inf?' <span style="color:var(--muted2);font-size:11px;">('+tr('por recorrido')+')</span>':''):(r.uns?' · <b style="color:#ffc850">'+tr('SIN CONFIRMAR')+'</b>':''))),(r.kHid?'<span style="color:#ffc850">'+tr('rodilla tapada en el fondo')+'</span> · ':'')+mvRepLine(ex,r)+(r.dcm!=null?' · '+tr('bajó')+' '+mvF0(r.dcm)+' cm':'')+(r.gcm!=null?' · '+tr('rodilla al piso')+' '+mvF0(r.gcm)+' cm':'')+mvVlTxt(r)+((MV.rm&&isFinite(r.v)&&rmCmPerPx())?' · <b style="color:#a8e063">'+(r.v*rmCmPerPx()/100).toFixed(2)+' m/s</b>':'')];});
 }
 function mvRenderLog(){
   var S=MV.S,el=mvEl('mv-log');if(!S){el.style.display='none';return;}
