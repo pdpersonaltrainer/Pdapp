@@ -281,7 +281,7 @@ html[data-theme="papel"] .spm-r:hover{background:rgba(20,22,26,0.05);}
 body.side-visible #screen-lib,body.side-visible #screen-profile,body.side-visible #screen-ajustes,
 body.side-visible #screen-templates,body.side-visible #screen-pdmethod,body.side-visible #screen-programs,
 body.side-visible #screen-progedit,body.side-visible #screen-draft,body.side-visible #screen-chat,
-body.side-visible #screen-tests,body.side-visible #screen-videos,body.side-visible #screen-groups,body.side-visible #screen-profes,body.side-visible #screen-team,body.side-visible #screen-plan,
+body.side-visible #screen-tests,body.side-visible #screen-cobros,body.side-visible #screen-videos,body.side-visible #screen-groups,body.side-visible #screen-profes,body.side-visible #screen-team,body.side-visible #screen-plan,
 body.side-visible #screen-week,body.side-visible #screen-msg,body.side-visible #screen-summary{padding-left:calc(var(--sdw) + var(--sdm) + 6px);}
 .select-title{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:800;letter-spacing:0.02em;text-transform:uppercase;margin-bottom:4px;}
 .select-sub{font-size:13px;color:var(--muted);margin-bottom:24px;}
@@ -638,6 +638,62 @@ html.dragging-ex ::-moz-selection{background:transparent;}
 @media (min-width:1500px){.pnl-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
 #pd-top{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(var(--tabh,calc(env(safe-area-inset-bottom,0px) + 8px)) + 14px + var(--vvfix,0px));z-index:440;width:46px;height:46px;border-radius:50%;border:1px solid var(--border2);background:var(--s2);color:var(--mob);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,0.45);cursor:pointer;opacity:0;transform:translateY(14px) scale(.9);pointer-events:none;transition:opacity .22s ease,transform .22s ease;}
 #pd-top.show{opacity:1;transform:none;pointer-events:auto;}
+/* ===== Cobros ===== */
+.cb-tabs{display:flex;gap:8px;margin-bottom:12px;}
+.cb-bar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+.cb-bar input,.cb-bar select{flex:1 1 170px;min-width:0;box-sizing:border-box;background:var(--s2);border:1px solid var(--border2);border-radius:var(--rsm);padding:11px 12px;color:var(--text);font-family:'Barlow',sans-serif;font-size:16px;outline:none;}
+.cb-kp{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px;}
+.cb-kp>div{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:11px 13px;min-width:0;}
+.cb-kp span{display:block;font-size:12px;color:var(--muted);line-height:1.25;}
+.cb-kp b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;line-height:1.15;margin-top:3px;color:var(--text);overflow-wrap:anywhere;}
+.cb-kp b.g{color:var(--mob);}.cb-kp b.r{color:#ff6b6b;}
+.cb-fl{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin-bottom:12px;}
+.cb-fl button{flex:none;background:none;border:1px solid var(--border2);border-radius:20px;padding:8px 13px;color:var(--muted);font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;cursor:pointer;}
+.cb-fl button.on{border-color:var(--mob);color:var(--mob);}.cb-fl i{font-style:normal;opacity:.7;}
+.cb-row{display:flex;align-items:center;gap:11px;background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:8px;}
+.cb-av{width:38px;height:38px;flex:none;border-radius:50%;overflow:hidden;background:var(--s2);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--muted);}
+.cb-av img{width:100%;height:100%;object-fit:cover;}
+.cb-nm{flex:1;min-width:0;background:none;border:0;padding:4px 0;text-align:left;cursor:pointer;color:var(--text);font-family:'Barlow',sans-serif;}
+.cb-nm b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cb-nm span{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cb-st{flex:none;font-size:12px;font-weight:700;border-radius:20px;padding:4px 10px;background:var(--s2);color:var(--muted);}
+.cb-st.ve{color:#ff6b6b;background:rgba(255,107,107,0.13);}.cb-st.pr{color:#ffb020;background:rgba(255,176,32,0.13);}.cb-st.ok{color:var(--mob);background:rgba(168,224,99,0.12);}
+.cb-ac{display:flex;gap:7px;flex:none;}
+.cb-btn{border:1px solid var(--mob);background:none;color:var(--mob);border-radius:10px;padding:10px 13px;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;white-space:nowrap;cursor:pointer;}
+.cb-btn.s{border-color:var(--border2);color:var(--text);}.cb-btn:disabled{opacity:.6;cursor:default;}
+.cb-empty{text-align:center;color:var(--muted);font-size:14px;line-height:1.5;padding:34px 14px;}.cb-empty b{color:var(--text);}
+.cb-yr{display:flex;align-items:center;gap:12px;margin-bottom:8px;}.cb-yr b{font-family:'Barlow Condensed',sans-serif;font-size:21px;font-weight:800;}
+.cb-lg{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:12.5px;color:var(--muted);margin-bottom:9px;}.cb-lg .g{color:var(--mob);}.cb-lg .r{color:#ff6b6b;}.cb-lg .y{color:#ffb020;}
+.cb-gw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:14px;background:var(--s1);}
+.cb-gw table{border-collapse:separate;border-spacing:4px;width:100%;min-width:800px;padding:5px;table-layout:fixed;}
+.cb-gw th{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted);padding:6px 0;}.cb-gw th.now{color:var(--mob);}
+.cb-gw th:first-child,.cb-gw td:first-child{width:138px;text-align:left;position:sticky;left:0;z-index:1;background:var(--s1);padding-left:6px;}
+.cb-gw .cb-nm{display:block;width:100%;}.cb-gw .cb-nm b{font-size:14px;}.cb-gw .cb-nm span{font-size:11.5px;}
+.cb-c{width:100%;height:42px;padding:0;border-radius:9px;border:1px solid var(--border);background:var(--s2);color:var(--muted);font-size:14px;font-weight:700;cursor:pointer;}
+.cb-c.p{color:var(--mob);background:rgba(168,224,99,0.14);border-color:rgba(168,224,99,0.45);}
+.cb-c.d{color:#ff6b6b;background:rgba(255,107,107,0.1);border-color:rgba(255,107,107,0.45);}
+.cb-c.h{color:#ffb020;background:rgba(255,176,32,0.12);border-color:rgba(255,176,32,0.45);}
+.cb-c.a{color:var(--mob);border:1px dashed var(--mob);font-size:18px;}
+.cb-c.f{background:none;opacity:.55;}.cb-c.n{background:none;border-color:transparent;opacity:.45;cursor:default;}
+.cb-gw tfoot td{text-align:center;font-size:11px;font-weight:700;color:var(--muted);padding:5px 0;}
+.cb-hint{background:var(--s2);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--muted);line-height:1.4;margin-bottom:13px;}.cb-hint b{color:var(--text);}
+.cb-g2{display:grid;grid-template-columns:1fr 1fr;gap:0 11px;}.cb-g2>*{min-width:0;}
+#modal-cobro .form-row input,#modal-cobro .form-row select,#modal-cobro .form-row textarea{font-size:16px;box-sizing:border-box;}
+.cb-ro{background:var(--s2);border-radius:var(--rsm);padding:11px 12px;font-size:15px;}
+.cb-sg{display:flex;flex-wrap:wrap;gap:6px;}
+.cb-sg button{flex:1 1 auto;background:var(--s2);border:1px solid var(--border2);border-radius:10px;padding:11px 10px;color:var(--text);font-family:'Barlow',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;}
+.cb-sg button.on{background:var(--mobfill);border-color:var(--mob);color:#0a0b0e;}
+.cb-part{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--text);line-height:1.4;background:rgba(255,176,32,0.1);border:1px solid rgba(255,176,32,0.4);border-radius:10px;padding:10px 12px;margin-bottom:12px;}
+.cb-part input{width:20px;height:20px;flex:none;margin:0;accent-color:#a8e063;}
+.cb-link{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px;}
+.cb-use{display:flex;align-items:center;gap:8px;background:var(--s2);border-radius:10px;padding:10px 12px;margin-bottom:13px;}.cb-use>div{flex:1;min-width:0;}
+.cb-use b{display:block;font-size:15px;}.cb-use span{font-size:12px;color:var(--muted);line-height:1.35;display:block;}
+.cb-use button{width:42px;height:42px;flex:none;border-radius:11px;border:1px solid var(--border2);background:var(--s1);color:var(--mob);font-size:20px;font-weight:700;cursor:pointer;}
+.cb-hh{font-size:11px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);margin:20px 0 4px;}
+.cb-hi{display:flex;align-items:center;gap:10px;border-top:1px solid var(--border);padding:9px 0;font-size:14px;}.cb-hi>div{flex:1;min-width:0;}.cb-hi>div b{display:block;}.cb-hi span{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere;}
+.cb-hi button{width:34px;height:34px;flex:none;background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer;}
+@media(max-width:640px){.cb-kp>div{padding:9px 10px;}.cb-kp b{font-size:18px;}.cb-row{flex-wrap:wrap;}.cb-row .cb-nm{flex-basis:calc(100% - 60px);}.cb-row .cb-st{margin-left:49px;}.cb-row .cb-ac{margin-left:auto;}}
+
 .pr-run-hint{display:block;width:100%;margin:-8px 0 14px;padding:9px 12px;border-radius:10px;border:1px dashed rgba(168,224,99,0.4);background:rgba(168,224,99,0.05);color:var(--muted);font-family:'Barlow',sans-serif;font-size:12.5px;text-align:left;cursor:pointer;line-height:1.35;}
 .pr-run-hint b{color:var(--mob);white-space:nowrap;}
 .rn-pace{font-size:11.5px;color:var(--muted);white-space:nowrap;align-self:center;}
@@ -1700,7 +1756,8 @@ html[data-theme="papel"] .pw-d i{background:rgba(20,22,26,0.05);}
       <div class="pd-gl"><span>Comunicar</span></div>
       <button class="pd-nav-item" id="side-chat" onclick="sideNav('chat')" title="Chat"><i class="pd-tl t4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></i><span>Chat</span><b id="side-chat-dot" class="pd-nb" style="display:none;">0</b></button>
       <button class="pd-nav-item" id="side-notif" onclick="openNotifPanel()" title="Avisos"><i class="pd-tl t4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></i><span>Avisos</span><b id="side-notif-n" class="pd-nb" style="display:none;">0</b></button>
-      <div class="pd-gl" id="side-gl-team" style="display:none;"><span>Gestión</span></div>
+      <div class="pd-gl" id="side-gl-team"><span>Gestión</span></div>
+      <button class="pd-nav-item" id="side-cobros" onclick="sideNav('cobros')" title="Cobros"><i class="pd-tl t0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2.5"/><circle cx="12" cy="12.5" r="2.7"/><path d="M6 12.5h.01M18 12.5h.01"/></svg></i><span>Cobros</span><b id="side-cob-n" class="pd-nb" style="display:none;">0</b></button>
       <button class="pd-nav-item" id="side-equipo" style="display:none;" onclick="sideNav('equipo')" title="Equipo"><i class="pd-tl t0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/><circle cx="12" cy="10.5" r="1.6"/></svg></i><span>Equipo</span></button>
       <button class="pd-nav-item" id="side-profes" style="display:none;" onclick="sideNav('profes')" title="Profes"><i class="pd-tl t0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2.5"/><path d="M5.5 17c.6-2 2-3 3.5-3s2.9 1 3.5 3"/><line x1="15" y1="9" x2="19" y2="9"/><line x1="15" y1="13" x2="19" y2="13"/></svg></i><span>Profes</span></button>
     </div>
@@ -2065,6 +2122,16 @@ html[data-theme="papel"] .pw-d i{background:rgba(20,22,26,0.05);}
   </div>
 </div>
 
+<div id="screen-cobros" style="display:none;padding-bottom:80px;">
+  <header>
+    <div class="hdr">
+      <div class="hdr-left"><div class="hdr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2.5"/><circle cx="12" cy="12.5" r="2.7"/><path d="M6 12.5h.01M18 12.5h.01"/></svg></div><div><div class="hdr-name">Cobros</div><div class="hdr-sub">Planes y pagos de tus alumnos</div></div></div>
+      <div class="hdr-right"><button class="back-btn" onclick="goBack()">Volver</button></div>
+    </div>
+  </header>
+  <div id="cob-body" style="max-width:var(--cw);margin:0 auto;width:100%;padding:16px 16px 20px;box-sizing:border-box;"></div>
+</div>
+
 <div id="screen-groups" style="display:none;padding-bottom:80px;">
   <header>
     <div class="hdr">
@@ -2183,6 +2250,7 @@ html[data-theme="papel"] .pw-d i{background:rgba(20,22,26,0.05);}
     <div class="form-row" id="f-pclub-wrap" style="display:none;"><label>Club</label><input type="text" id="f-pclub" placeholder="Ej: Inter Miami"/></div>
     <div class="form-row" id="f-ppos-wrap" style="display:none;"><label>Posici&#243;n</label><select id="f-pposition" style="width:100%;background:var(--s2);border:1px solid var(--border2);border-radius:var(--rsm);padding:11px 12px;font-size:14px;color:var(--text);outline:none;font-family:'Barlow',sans-serif;"><option value="">Seleccion&#225;...</option></select></div>
     <div class="form-row"><label>Fecha de inicio del plan</label><input type="date" id="f-pstart" style="width:100%;background:var(--s2);border:1px solid var(--border2);border-radius:var(--rsm);padding:10px 12px;font-family:'Barlow',sans-serif;font-size:13px;color:var(--text);outline:none;"/></div><div class="form-row"><label>PIN del alumno (4 dígitos)</label><input type="tel" id="f-ppin" placeholder="Ej: 1234" maxlength="4" inputmode="numeric" pattern="[0-9]*" style="letter-spacing:0.2em;font-size:18px;text-align:center;"/></div>
+    <button type="button" class="cb-btn" id="f-pcob" style="display:none;width:100%;margin-bottom:14px;" onclick="var i=editingPlayerId;closePlayerModal();cobFicha(i)">Plan, precio y pagos</button>
     <div class="form-row"><label>Tests habilitados</label><div id="f-ptests" style="display:flex;flex-direction:column;gap:7px;"></div></div>
     <div class="modal-btns">
       <button class="mbtn mbtn-cancel" onclick="closePlayerModal()">Cancelar</button>
@@ -2904,6 +2972,16 @@ function pdDemoClient(){
     removeChannel:function(){}
   };
 }
+function pdDemoCobros(players){
+  var t=isoToday(),b=[],p=[],mk=function(n){var y=+t.slice(0,4),m=+t.slice(5,7)-1+n;y+=Math.floor(m/12);m=((m%12)+12)%12;return y+'-'+('0'+(m+1)).slice(-2);},today=+t.slice(8,10);
+  players.forEach(function(x,i){
+    if(i===7)return;var pack=i===2||i===5,pr=pack?300:(i%3===0?180:120);
+    b.push({player_id:x.id,kind:pack?'pack':'month',price:pr,currency:i===3?'USD':'EUR',due_day:i%4===1?Math.max(1,today-3):(i%4===2?Math.min(28,today+4):5),start_date:pack?addDaysISO(t,-28):mk(-5)+'-01',pack_size:i===2?20:10,pack_adj:0,method:'Transferencia',phone:null,city:null,note:null});
+    if(pack)p.push({id:'demo-pay-'+i,player_id:x.id,kind:'pack',period:null,amount:pr,expected:pr,currency:'EUR',sessions:i===2?20:10,method:'Bizum',paid_on:addDaysISO(t,-28),waived:false,settled:false,created_at:t});
+    else for(var k=-5;k<=0;k++){if((i%4===1||i%4===2)&&k===0)continue;var ym=mk(k),half=i===4&&k===0;p.push({id:'demo-pay-'+i+'-'+(k+5),player_id:x.id,kind:'month',period:ym,amount:half?60:pr,expected:pr,currency:i===3?'USD':'EUR',sessions:0,method:['Transferencia','Efectivo','Bizum'][i%3],paid_on:k===0?t:ym+'-05',waived:false,settled:false,created_at:t});}
+  });
+  return {b:b,p:p};
+}
 /* --- datos de ejemplo: 8 alumnos (6 en un grupo), 4 semanas de entrenamiento hecho, tests, autoevaluaciones, molestias --- */
 function pdDemoData(UID){
   var seed=7;function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
@@ -2969,7 +3047,7 @@ function pdDemoData(UID){
   return {
     players:players,plans:plans,progress:progress,
     groups:[{id:'demo-g1',name:'Primera',trainer_id:UID,created_at:addDaysISO(start,-10)+'T10:00:00Z'}],
-    exercises:lib,session_templates:tpl,programs:[],analyses:[],notifications:[],scheduled_messages:[],invites:[],push_subscriptions:[],
+    exercises:lib,session_templates:tpl,programs:[],analyses:[],notifications:[],scheduled_messages:[],invites:[],push_subscriptions:[],billing:pdDemoCobros(players).b,payments:pdDemoCobros(players).p,
     messages:[{id:'demo-m1',player_id:'demo-p10',trainer_id:'demo-c2',sender:'athlete',body:'Profe, ¿mañana entreno igual si tengo partido el domingo?',read_by_coach:false,created_at:addDaysISO(today,-2)+'T19:20:00Z'},
       {id:'demo-m2',player_id:'demo-p10',trainer_id:'demo-c2',sender:'athlete',body:'Avisame así me organizo',read_by_coach:false,created_at:addDaysISO(today,-1)+'T09:05:00Z'},
       {id:'demo-m3',player_id:'demo-p16',trainer_id:'demo-c3',sender:'athlete',body:'Me molesta un poco la rodilla',read_by_coach:false,created_at:today+'T08:40:00Z'}],
@@ -3031,7 +3109,7 @@ var profilePhotoData=null;
 var TRAINER_ID=null;
 var PLAYER_MODE=false;
 /* ===== AUTO-ACTUALIZACIÓN ===== */
-var APP_VERSION='20261221-1';
+var APP_VERSION='20261222-1';
 (function(){
   try{
     setTimeout(function(){
@@ -4397,6 +4475,7 @@ async function bootApp(){
     try{notifStartPolling();}catch(e){}
     try{setTimeout(pushResync,2500);}catch(e){}
     try{setTimeout(coachPushHealth,7000);}catch(e){}
+    try{setTimeout(cobLoad,5000);}catch(e){}
     try{setTimeout(function(){if(!TPL_LOADED)loadTemplates().catch(function(){});},4000);}catch(e){}
     try{pdConsumeLink();}catch(e){}
     var ib=document.getElementById('invites-btn');if(ib)ib.style.display=isAdmin?'':'none';
@@ -4850,12 +4929,13 @@ function sideNav(section){
   else if(section==='equipo'){openTeamFromHome();}
   else if(section==='tests'){openTestsFromHome();}
   else if(section==='videos'){openVideosFromHome();}
+  else if(section==='cobros'){openCobrosFromHome();}
   else if(section==='rend'){openRendFromHome();}
   else if(section==='grupos'){openGroupsFromHome();}
   else if(section==='perfil'){openProfileFromHome();}
   else if(section==='ajustes'){openSettingsFromHome();}
 }
-var ALL_SCREENS=['screen-select','screen-welcome','screen-plan','screen-lib','screen-week','screen-msg','screen-summary','screen-profile','screen-ajustes','screen-templates','screen-pdmethod','screen-programs','screen-progedit','screen-draft','screen-chat','screen-profes','screen-tests','screen-videos','screen-groups','screen-team'];
+var ALL_SCREENS=['screen-select','screen-welcome','screen-plan','screen-lib','screen-week','screen-msg','screen-summary','screen-profile','screen-ajustes','screen-templates','screen-pdmethod','screen-programs','screen-progedit','screen-draft','screen-chat','screen-profes','screen-tests','screen-videos','screen-groups','screen-team','screen-cobros'];
 var CLASS_SCREENS=['screen-plan','screen-lib','screen-welcome'];
 function hideAllScreens(except){
   ALL_SCREENS.forEach(function(id){
@@ -4913,7 +4993,7 @@ function closeHomeScreens(){
   document.getElementById('screen-lib').classList.remove('active');
   var _sp=document.getElementById('screen-plan');if(_sp)_sp.classList.remove('active');
   ['screen-week','screen-msg','screen-summary'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none';});
-  ['screen-profile','screen-ajustes','screen-templates','screen-pdmethod','screen-programs','screen-progedit','screen-draft','screen-chat','screen-profes','screen-tests','screen-team'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none';});
+  ['screen-profile','screen-ajustes','screen-templates','screen-pdmethod','screen-programs','screen-progedit','screen-draft','screen-chat','screen-profes','screen-tests','screen-team','screen-cobros'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none';});
 }
 async function loadPrograms(){
   var r=await sb.from('programs').select('*').order('created_at',{ascending:false});
@@ -6998,7 +7078,7 @@ function wlIdeaHtml(){
 
 function wlGoDate(iso){var sess=JB_SESSIONS[currentPlayerId]||{};var s=sess[iso];if(!s||!s.blocks||!s.blocks.length)return;pendingDate=iso;enterPlan();}
 /* Pantallas del menú lateral: se esconden al abrir un alumno (si no, quedaban debajo, p. ej. al tocar un aviso) */
-function hideSideScreens(){['screen-profile','screen-ajustes','screen-templates','screen-pdmethod','screen-programs','screen-progedit','screen-draft','screen-chat','screen-tests','screen-profes','screen-videos','screen-groups','screen-team','screen-rend'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none';});var lb=document.getElementById('screen-lib');if(lb)lb.classList.remove('active');}
+function hideSideScreens(){['screen-profile','screen-ajustes','screen-templates','screen-pdmethod','screen-programs','screen-progedit','screen-draft','screen-chat','screen-tests','screen-profes','screen-videos','screen-groups','screen-team','screen-cobros','screen-rend'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none';});var lb=document.getElementById('screen-lib');if(lb)lb.classList.remove('active');}
 function enterPlan(){
   rendOff();
   hideSidebar();
@@ -7020,7 +7100,7 @@ function enterPlan(){
 }
 function athBackHome(){
   ['screen-plan','screen-lib'].forEach(function(id){var el=document.getElementById(id);if(el)el.classList.remove('active');});
-  ['screen-week','screen-msg','screen-summary','screen-profile','screen-ajustes','screen-templates','screen-pdmethod','screen-programs','screen-progedit','screen-draft','screen-chat','screen-tests','screen-profes','screen-videos','screen-groups','screen-team'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none';});
+  ['screen-week','screen-msg','screen-summary','screen-profile','screen-ajustes','screen-templates','screen-pdmethod','screen-programs','screen-progedit','screen-draft','screen-chat','screen-tests','screen-profes','screen-videos','screen-groups','screen-team','screen-cobros'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none';});
   document.getElementById('app-tabs').classList.add('hidden');
   try{document.getElementById('screen-select').style.display='none';}catch(e){}
   currentTab='plan';
@@ -7041,7 +7121,7 @@ function goBack(){
   rendOff();
   if(!isCoach&&currentPlayerId&&PLAYERS.some(function(x){return x.id===currentPlayerId;})){athBackHome();return;}
   ['screen-plan','screen-lib'].forEach(function(id){document.getElementById(id).classList.remove('active');});
-  ['screen-week','screen-msg','screen-summary','screen-profile','screen-ajustes','screen-templates','screen-pdmethod','screen-programs','screen-progedit','screen-draft','screen-chat','screen-tests','screen-profes','screen-videos','screen-groups','screen-team'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none';});
+  ['screen-week','screen-msg','screen-summary','screen-profile','screen-ajustes','screen-templates','screen-pdmethod','screen-programs','screen-progedit','screen-draft','screen-chat','screen-tests','screen-profes','screen-videos','screen-groups','screen-team','screen-cobros'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none';});
   document.getElementById('app-tabs').classList.add('hidden');
   showSelectContent();
   currentPlayerId=null;activePid=null;PLAN=[];checkState={};curDate=null;calCursor=null;currentTab='plan';renderSelect();if(isCoach){showSidebar();setSideActive('alumnos');}
@@ -7109,11 +7189,11 @@ async function checkAthletePin(){
 function checkPlayerPin(){if(ATH_TOKEN){checkAthletePin();return;}var p=PLAYERS.find(function(x){return x.id===pendingSelectPid;});var stored=p?String(p.pin||'').trim():'';var entered=String(playerPinBuffer).trim();if(p&&stored===entered&&entered.length===4){var pid=pendingSelectPid;closePlayerPinModal();doSelectPlayer(pid);}else{for(var i=0;i<4;i++)document.getElementById('ppd'+i).classList.add('error');var box=document.getElementById('player-pin-box');box.classList.add('pin-shake');setTimeout(function(){box.classList.remove('pin-shake');playerPinBuffer='';updatePlayerPinDots();},450);}}
 
 // \u2500\u2500 PLAYER MODAL \u2500\u2500
-function openPlayerModal(id){if(!id&&!isAdmin){var _max=(MY_PROFILE&&MY_PROFILE.max_players)||5;if(PLAYERS.length>=_max){showInfo(tr('Llegaste al límite de tu plan')+' ('+_max+' '+tr(_max>1?'alumnos':'alumno')+').\n\n'+tr('Mejorá tu plan para sumar más alumnos.'));return;}}editingPlayerId=id||null;pendingPhotoData=null;var p=id?PLAYERS.find(function(x){return x.id===id;}):null;document.getElementById('modal-player-title').textContent=tr(p?'Editar Alumno':'Nuevo Alumno');document.getElementById('f-pname').value=p?p.name:'';document.getElementById('f-pclub').value=p?(p.club||''):'';var _q=p&&p.questionnaire?p.questionnaire:null;document.getElementById('f-psport').value=_q&&_q.sport?_q.sport:'';updatePSportPositions();if(_q&&_q.position)document.getElementById('f-pposition').value=_q.position;document.getElementById('f-ppin').value=p?(String(p.pin||'')):'';document.getElementById('f-pstart').value=p&&p.startDate?p.startDate:'';var prev=document.getElementById('av-preview');prev.innerHTML=p&&p.photo?'<img src="'+p.photo+'"/>':EI('user');if(p&&p.photo)pendingPhotoData=p.photo;var urlField=document.getElementById('f-pphotourl');if(urlField)urlField.value=(p&&p.photo&&p.photo.indexOf('http')===0)?p.photo:'';renderTestsPicker(p);document.getElementById('modal-player').classList.add('open');}
+function openPlayerModal(id){if(!id&&!isAdmin){var _max=(MY_PROFILE&&MY_PROFILE.max_players)||5;if(PLAYERS.length>=_max){showInfo(tr('Llegaste al límite de tu plan')+' ('+_max+' '+tr(_max>1?'alumnos':'alumno')+').\n\n'+tr('Mejorá tu plan para sumar más alumnos.'));return;}}editingPlayerId=id||null;pendingPhotoData=null;var p=id?PLAYERS.find(function(x){return x.id===id;}):null;document.getElementById('modal-player-title').textContent=tr(p?'Editar Alumno':'Nuevo Alumno');document.getElementById('f-pname').value=p?p.name:'';document.getElementById('f-pclub').value=p?(p.club||''):'';var _q=p&&p.questionnaire?p.questionnaire:null;document.getElementById('f-psport').value=_q&&_q.sport?_q.sport:'';updatePSportPositions();if(_q&&_q.position)document.getElementById('f-pposition').value=_q.position;document.getElementById('f-ppin').value=p?(String(p.pin||'')):'';document.getElementById('f-pstart').value=p&&p.startDate?p.startDate:'';var prev=document.getElementById('av-preview');prev.innerHTML=p&&p.photo?'<img src="'+p.photo+'"/>':EI('user');if(p&&p.photo)pendingPhotoData=p.photo;var urlField=document.getElementById('f-pphotourl');if(urlField)urlField.value=(p&&p.photo&&p.photo.indexOf('http')===0)?p.photo:'';renderTestsPicker(p);var _fc=document.getElementById('f-pcob');if(_fc)_fc.style.display=(p&&isCoach&&(!TEAM_VIEW||isOrgOwner()))?'':'none';document.getElementById('modal-player').classList.add('open');}
 function closePlayerModal(){document.getElementById('modal-player').classList.remove('open');editingPlayerId=null;pendingPhotoData=null;}
 function editPlayer(id){openPlayerModal(id);}
 function delPlayer(id){
-  askConfirm('¿Eliminar este alumno? Se borran también su plan y progreso.',function(){
+  askConfirm('¿Eliminar este alumno? Se borran también su plan, su progreso y sus pagos.',function(){
     showSyncStatus('saving');
     sb.from('players').delete().eq('id',id).then(function(r){
       if(r.error){showSyncStatus('error');showInfo('Error al eliminar: '+r.error.message);return;}
@@ -13243,7 +13323,7 @@ function trN(x){return x;}
 var _NPH=null;
 function notifPhrases(){
   if(_NPH)return _NPH;
-  var a=['Reportó dolor fuerte:','se le recomienda la versión suave','Autoevaluación en rojo','Respondió la encuesta de la semana','fatiga','dolor','Cargó un partido','Molestia fuerte','eligió la versión suave','eligió la sesión normal','Cargó un test','izq.','der.','Pico de carga','ratio','Terminó el entrenamiento','Cargó su 1RM','Video de técnica recibido','Nuevo análisis de movimiento','RM medido','Nuevo profe registrado'];
+  var a=['Reportó dolor fuerte:','Cobro pendiente','Pack sin pagar','Pack terminado','días de atraso','Venció ayer','Debe','Falta','meses','se le recomienda la versión suave','Autoevaluación en rojo','Respondió la encuesta de la semana','fatiga','dolor','Cargó un partido','Molestia fuerte','eligió la versión suave','eligió la sesión normal','Cargó un test','izq.','der.','Pico de carga','ratio','Terminó el entrenamiento','Cargó su 1RM','Video de técnica recibido','Nuevo análisis de movimiento','RM medido','Nuevo profe registrado'];
   try{Object.keys(BODY_LBL).forEach(function(k){a.push(BODY_LBL[k]);});}catch(e){}
   try{TESTS.forEach(function(t){if(t&&t.n)a.push(t.n);});}catch(e){}
   try{Object.keys(MV_EX).forEach(function(k){if(MV_EX[k].n)a.push(MV_EX[k].n);});}catch(e){}
@@ -13267,6 +13347,7 @@ function pdNotify(type,title,body,link,push){
 /* ---- lado profe ---- */
 var NOTIF=[],NOTIF_F='all',NOTIF_T=0,_notifTimer=null;
 var NOTIF_TYPES={
+  pay:{c:'#ffb020',bg:'rgba(255,176,32,0.15)',f:'al',i:'<rect x="2" y="6" width="20" height="13" rx="2.5"/><circle cx="12" cy="12.5" r="2.7"/>'},
   video:{c:'#4dabf7',bg:'rgba(77,171,247,0.15)',f:'vt',i:'<path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/>'},
   rm:{c:'#a8e063',bg:'rgba(168,224,99,0.15)',f:'vt',i:'<path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>'},
   test:{c:'#a8e063',bg:'rgba(168,224,99,0.15)',f:'vt',i:'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'},
@@ -13388,6 +13469,7 @@ async function pdOpenLink(l){
     }
     var pid=l.pid,p=pid?PLAYERS.find(function(x){return x.id===pid;}):null;
     if(l.k==='profes'){sideNav('profes');return;}
+    if(l.k==='cobros'){COB.tab='l';COB.f='all';COB.q='';COB.who='';sideNav('cobros');return;}
     if(pid&&!p){toast(tr('Ese alumno ya no está en tu lista.'));return;}
     if(l.k==='chat'){sideNav('chat');setTimeout(function(){try{openChatThread(pid);}catch(e){}},150);return;}
     if(l.k==='analysis'){
@@ -14728,8 +14810,6 @@ function sideMeSync(){
   if(av){var lg=MY_PROFILE&&MY_PROFILE.brand_logo;
     if(lg&&!isMainAcct()){av.style.backgroundImage='url("'+lg+'")';av.textContent='';}
     else{av.style.backgroundImage='';var p=String(nm||'PD').replace(/@.*/,'').trim().split(/\s+/);av.textContent=((p[0]||'P')[0]+((p[1]||'')[0]||'')).toUpperCase();}}
-  var gl=document.getElementById('side-gl-team');
-  if(gl){var a=document.getElementById('side-equipo'),b=document.getElementById('side-profes');gl.style.display=((a&&a.style.display!=='none')||(b&&b.style.display!=='none'))?'':'none';}
 }
 /* ---- botón "+" ---- */
 function sidePlusOpen(ev){
@@ -14745,6 +14825,7 @@ function sidePlusOpen(ev){
     +row('t1',S('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>'),'Alumno','Te da su enlace al toque',"openPlayerModal()")
     +row('t0',S('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M12 9v6M9 12h6"/>'),'Grupo','',"createGroup()")
     +row('t3',S('<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9V3"/>'),'Test','Salto, sprint, movilidad…',"sideNav('tests')")
+    +row('t0',S('<rect x="2" y="6" width="20" height="13" rx="2.5"/><circle cx="12" cy="12.5" r="2.7"/>'),'Pago','Registrá un cobro',"COB.tab='l';COB.f='all';sideNav('cobros')")
     +row('t2',S('<circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1M15 14.5a4 4 0 0 1 6 3.5v1"/>'),(LVS.list.length&&LVS.day===isoToday())?'Volver a la sesión en vivo':'Sesión en vivo',(LVS.list.length&&LVS.day===isoToday())?(LVS.list.length+' '+tr(LVS.list.length===1?'alumno':'alumnos')):'Entrená a 2 o 3 a la vez',"lvResumeOrOpen()");
   var sd=document.getElementById('pd-sidebar');if(sd)sd.classList.add('expanded');
   var sr=sd?sd.getBoundingClientRect():{left:10,top:10},vw=window.innerWidth;
@@ -14778,6 +14859,297 @@ function sidePickGo(pid){
   sideNav('alumnos');
   setTimeout(function(){try{doSelectPlayer(pid);setTimeout(function(){try{enterPlan();}catch(e){}},150);}catch(e){}},80);
 }
+
+/* ===================== COBROS: plan, precio y pagos registrados a mano =====================
+   Tablas aparte (billing + payments) que el alumno nunca recibe. Cada profe ve los de sus alumnos;
+   el dueño del equipo, los de todos. Mensual: deuda mes a mes desde el alta. Pack: las sesiones se
+   descuentan solas con los entrenamientos hechos en la app (mismo criterio que dayTrained). */
+var COB={ok:false,err:null,pl:[],bill:{},pay:{},used:{},mem:[],tab:'l',f:'all',q:'',who:'',yr:0,busy:false};
+var COB_CUR={EUR:'€',ARS:'AR$',USD:'US$',GBP:'£',MXN:'MX$',UYU:'UY$',CLP:'CL$'};
+var COB_MET=['Efectivo','Transferencia','Bizum','Mercado Pago','Tarjeta','PayPal','Otro'];
+function cobFm(v,c){v=Math.round((+v||0)*100)/100;var n;try{n=v.toLocaleString(LANG==='en'?'en-GB':(LANG==='it'?'it-IT':'es-AR'),{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});}catch(e){n=String(v);}var s=COB_CUR[c]||c||'€';return s==='€'?n+' €':s+' '+n;}
+/* "90.000", "90,000", "180,50", "1.250,75" → número */
+function cobNum(x){x=String(x==null?'':x).replace(/[^\d.,]/g,'');if(!x)return NaN;var a=x.lastIndexOf('.'),b=x.lastIndexOf(',');
+  if(a>=0&&b>=0){var d=a>b?'.':',';x=x.split(d==='.'?',':'.').join('');return parseFloat(x.replace(',','.'));}
+  if(/^\d{1,3}([.,]\d{3})+$/.test(x))return parseFloat(x.replace(/[.,]/g,''));
+  return parseFloat(x.replace(',','.'));}
+function cobSums(o){var k=Object.keys(o).filter(function(c){return o[c]>0.004;});return k.length?k.map(function(c){return cobFm(o[c],c);}).join('<br>'):'—';}
+function cobMes(ym){return tr(MES_ES_L[+ym.slice(5,7)-1]);}
+function cobMesS(ym){return cobMes(ym).slice(0,3)+(ym.slice(0,4)!==isoToday().slice(0,4)?' '+ym.slice(2,4):'');}
+function cobYmAdd(ym,n){var y=+ym.slice(0,4),m=+ym.slice(5,7)-1+n;y+=Math.floor(m/12);m=((m%12)+12)%12;return y+'-'+('0'+(m+1)).slice(-2);}
+function cobDays(a,b){return Math.round((isoToDate(b)-isoToDate(a))/864e5);}
+function cobD(iso){return +iso.slice(8,10)+' '+cobMes(iso.slice(0,7)).slice(0,3).toLowerCase()+(iso.slice(0,4)!==isoToday().slice(0,4)?' '+iso.slice(0,4):'');}
+
+async function cobAll(mk){var out=[];for(var i=0;i<20;i++){var r=await mk().range(i*1000,i*1000+999);if(r.error)throw r.error;out=out.concat(r.data||[]);if((r.data||[]).length<1000)break;}return out;}
+async function cobLoad(render){
+  if(!isCoach||PLAYER_MODE||ATH_TOKEN||!MY_UID||COB.busy)return;COB.busy=true;
+  try{
+    var mem=[];if(hasOrg()&&isOrgOwner()){var m=await sb.rpc('team_members');if(m.error)throw m.error;mem=m.data||[];}
+    COB.mem=mem;var ids=mem.length?mem.map(function(x){return x.id;}):[MY_UID];if(ids.indexOf(MY_UID)<0)ids.push(MY_UID);
+    var res=await Promise.all([
+      cobAll(function(){return sb.from('players').select('id,name,photo_url,trainer_id,start_date,created_at').in('trainer_id',ids).order('id');}),
+      cobAll(function(){return sb.from('billing').select('*').order('player_id');}),
+      cobAll(function(){return sb.from('payments').select('*').order('id');})]);
+    COB.pl=res[0];var has={};COB.pl.forEach(function(p){has[p.id]=1;});
+    COB.bill={};res[1].forEach(function(b){if(has[b.player_id])COB.bill[b.player_id]=b;});
+    COB.pay={};res[2].forEach(function(p){if(has[p.player_id])(COB.pay[p.player_id]=COB.pay[p.player_id]||[]).push(p);});
+    await cobUsed(Object.keys(COB.bill).filter(function(i){return COB.bill[i].kind==='pack';}));
+    COB.ok=true;COB.err=null;
+  }catch(e){
+    var c=(e&&e.code)||'';COB.err=(c==='42P01'||c==='PGRST205'||/billing|payments/.test((e&&e.message)||'')&&/find|exist/.test((e&&e.message)||''))?'sql':((e&&e.message)||String(e));
+  }
+  COB.busy=false;cobBadge();
+  if(render||cobVisible())cobRender();
+  try{cobPanelCard();}catch(e){}
+}
+/* Sesiones hechas desde que empezó el pack */
+async function cobUsed(ids){
+  for(var i=0;i<ids.length;i+=60){
+    var r=await sb.from('progress').select('player_id,checks,times').in('player_id',ids.slice(i,i+60));if(r.error)throw r.error;
+    ids.slice(i,i+60).forEach(function(id){COB.used[id]=0;});
+    (r.data||[]).forEach(function(x){
+      var b=COB.bill[x.player_id];if(!b)return;var set={},t=isoToday();
+      Object.keys(x.checks||{}).forEach(function(k){var m=/^(\d{4}-\d{2}-\d{2}(?:~\d)?)-\d+$/.exec(k);if(m&&x.checks[k]&&x.checks[k].done)set[m[1]]=1;});
+      Object.keys(x.times||{}).forEach(function(k){var v=x.times[k];if(TK_RE.test(k)&&v&&v.s&&v.e)set[k]=1;});
+      COB.used[x.player_id]=Object.keys(set).filter(function(k){var d=tkIso(k);return d>=String(b.start_date).slice(0,10)&&d<=t;}).length;
+    });
+  }
+}
+function cobVisible(){var s=document.getElementById('screen-cobros');return !!s&&s.style.display==='block';}
+
+/* ---- cálculo ---- */
+/* Estado de un mes: pagado / parcial / no se cobra / nada */
+function cobMonth(pid,ym){
+  var b=COB.bill[pid]||{},L=(COB.pay[pid]||[]).filter(function(p){return p.kind==='month'&&p.period===ym;});
+  if(!L.length)return {st:null,rest:+b.price||0,sum:0};
+  if(L.some(function(p){return p.waived;}))return {st:'w',rest:0,sum:0};
+  var sum=0,ex=0,set=false;L.forEach(function(p){sum+=+p.amount;ex=Math.max(ex,+p.expected||0);if(p.settled)set=true;});
+  if(set||sum>=ex-0.005)return {st:'p',rest:0,sum:sum,cur:L[0].currency};
+  return {st:'h',rest:Math.round((ex-sum)*100)/100,sum:sum,cur:L[0].currency};
+}
+function cobDue(b,ym){var last=new Date(+ym.slice(0,4),+ym.slice(5,7),0).getDate(),d=ym+'-'+('0'+Math.min(+b.due_day||1,last)).slice(-2),s=String(b.start_date).slice(0,10);return d<s?s:d;}
+function cobPack(pid){
+  var b=COB.bill[pid],tot=0,bal=0,n=0;
+  (COB.pay[pid]||[]).forEach(function(p){if(p.kind!=='pack')return;tot+=+p.sessions||0;bal+=(+p.expected||0)-(+p.amount||0);if(p.sessions)n++;});
+  var used=(COB.used[pid]||0)+(+b.pack_adj||0);
+  return {tot:tot,used:used,left:tot-used,bal:Math.max(0,Math.round(bal*100)/100),n:n};
+}
+/* Devuelve {c:'ve|pr|ok|no', t:texto, o:orden, owe:[{ym,rest}], sum:lo que falta cobrar a fin de mes} */
+function cobSt(pid){
+  var b=COB.bill[pid],t=isoToday(),now=t.slice(0,7);
+  if(!b||b.kind==='none')return {c:'no',t:tr('Sin plan'),o:9e6,owe:[],sum:0};
+  if(b.kind==='pack'){
+    var k=cobPack(pid);
+    if(k.bal>0)return {c:'ve',t:tr('Falta')+' '+cobFm(k.bal,b.currency),o:-1,owe:[],sum:k.bal+(k.left<=0?+b.price:0)};
+    if(!k.n)return {c:'ve',t:tr('Pack sin pagar'),o:-1,owe:[],sum:+b.price};
+    if(k.left<=0)return {c:'ve',t:tr('Pack terminado')+(k.left<0?' ('+k.left+')':''),o:k.left,owe:[],sum:+b.price};
+    return {c:k.left<=2?'pr':'ok',t:(k.left===1?tr('Queda')+' 1 '+tr('sesión'):tr('Quedan')+' '+k.left+' '+tr('sesiones')),o:k.left,owe:[],sum:0};
+  }
+  var owe=[],s=String(b.start_date).slice(0,7),first=null,sum=0,g=0;
+  for(var ym=s;ym<=now&&g<240;ym=cobYmAdd(ym,1),g++){var m=cobMonth(pid,ym);if(m.rest>0){owe.push({ym:ym,rest:m.rest,due:cobDue(b,ym)});sum+=m.rest;}}
+  if(!(+b.price>0)&&!owe.length)return {c:'ok',t:tr('Sin cargo'),o:9e5,owe:[],sum:0};
+  if(owe.length){
+    first=owe[0];var d=cobDays(t,first.due),late=owe.filter(function(x){return x.due<t;});
+    if(late.length>1)return {c:'ve',t:tr('Debe')+' '+late.length+' '+tr('meses'),o:d,owe:owe,sum:sum};
+    if(d<0)return {c:'ve',t:first.ym<now?tr('Debe')+' '+cobMes(first.ym).toLowerCase():(d===-1?tr('Venció ayer'):(-d)+' '+tr('días de atraso')),o:d,owe:owe,sum:sum};
+    return {c:d<=7?'pr':'ok',t:d===0?tr('Vence hoy'):(d===1?tr('Vence mañana'):tr('Vence el')+' '+cobD(first.due)),o:d,owe:owe,sum:sum};
+  }
+  var nx=s>now?s:cobYmAdd(now,1);for(g=0;g<36&&cobMonth(pid,nx).st;g++)nx=cobYmAdd(nx,1);
+  var nd=cobDue(b,nx),dd=cobDays(t,nd);
+  return {c:dd<=7?'pr':'ok',t:dd<=7?(dd===0?tr('Vence hoy'):(dd===1?tr('Vence mañana'):tr('Vence el')+' '+cobD(nd))):tr('Al día')+' · '+cobD(nd),o:dd,owe:[],sum:0,next:nx};
+}
+function cobLate(){return COB.ok?COB.pl.filter(function(p){return cobSt(p.id).c==='ve';}):[];}
+function cobBadge(){var n=cobLate().length,b=document.getElementById('side-cob-n');if(b){b.textContent=n>9?'9+':String(n);b.style.display=n?'flex':'none';}}
+
+/* ---- pantalla ---- */
+function openCobrosFromHome(){if(!COB.yr)COB.yr=+isoToday().slice(0,4);openSideScreen('screen-cobros');setSideActive('cobros');cobRender();cobLoad(true);}
+function cobAv(p){return '<div class="cb-av">'+(p.photo_url?'<img src="'+wlEsc(p.photo_url)+'" alt="">':wlEsc(teamInit(p.name)))+'</div>';}
+function cobWho(p){if(COB.mem.length<2)return '';var m=COB.mem.find(function(x){return x.id===p.trainer_id;});return m?(m.id===MY_UID?tr('Mi alumno'):(m.display_name||m.email||'')):'';}
+function cobPlanTxt(b){if(!b||b.kind==='none')return tr('Cargá su plan y su precio');return (b.kind==='pack'?tr('Pack de')+' '+b.pack_size:tr('Mensual'))+' · '+cobFm(b.price,b.currency);}
+function cobList(){var q=pdNorm(COB.q).trim();return COB.pl.filter(function(p){return (!COB.who||p.trainer_id===COB.who)&&(!q||pdNorm(p.name).indexOf(q)>=0);});}
+function cobRender(){
+  var el=document.getElementById('cob-body');if(!el)return;
+  if(COB.err){el.innerHTML='<div class="cb-empty">'+(COB.err==='sql'?'<b>'+tr('Falta activar Cobros en la base')+'</b><br>'+tr('Hay que correr una vez el archivo cobros.sql en Supabase → SQL Editor.'):tr('No se pudieron cargar los cobros.')+'<br><small>'+wlEsc(COB.err)+'</small>')+'<br><button class="cb-btn" style="margin-top:14px" onclick="cobLoad(true)">'+tr('Reintentar')+'</button></div>';return;}
+  if(!COB.ok){el.innerHTML='<div class="cb-empty">'+tr('Cargando...')+'</div>';return;}
+  if(!COB.pl.length){el.innerHTML='<div class="cb-empty">'+tr('Todavía no tenés alumnos.')+'</div>';return;}
+  var h='<div class="cb-tabs"><button class="cv-btn'+(COB.tab==='l'?' cv-active':'')+'" onclick="cobSetTab(\'l\')">'+tr('Alumnos')+'</button><button class="cv-btn'+(COB.tab==='g'?' cv-active':'')+'" onclick="cobSetTab(\'g\')">'+tr('Cobro rápido')+'</button></div>'
+    +'<div class="cb-bar"><input type="search" id="cob-q" autocomplete="off" placeholder="'+tr('Buscar alumno...')+'" value="'+wlEsc(COB.q)+'" oninput="COB.q=this.value;cobMain()">'
+    +(COB.mem.length>1?'<select id="cob-who" aria-label="'+tr('Profe')+'" onchange="COB.who=this.value;cobMain()"><option value="">'+tr('Todo el equipo')+'</option>'+COB.mem.map(function(m){return '<option value="'+m.id+'"'+(COB.who===m.id?' selected':'')+'>'+wlEsc(m.id===MY_UID?tr('Mis alumnos'):(m.display_name||m.email||'—'))+'</option>';}).join('')+'</select>':'')+'</div><div id="cob-main"></div>';
+  el.innerHTML=h;cobMain();
+}
+function cobSetTab(t){COB.tab=t;cobRender();}
+function cobMain(){var m=document.getElementById('cob-main');if(m)m.innerHTML=COB.tab==='g'?cobGridHtml():cobListHtml();}
+function cobListHtml(){
+  var L=cobList(),now=isoToday().slice(0,7),got={},owe={},nl=0,cnt={all:L.length,ve:0,pr:0,ok:0,no:0};
+  var R=L.map(function(p){var s=cobSt(p.id),b=COB.bill[p.id];cnt[s.c]++;if(s.c==='ve')nl++;
+    if(b&&s.sum)owe[b.currency]=(owe[b.currency]||0)+s.sum;
+    (COB.pay[p.id]||[]).forEach(function(x){if(!x.waived&&String(x.paid_on).slice(0,7)===now)got[x.currency]=(got[x.currency]||0)+(+x.amount);});
+    return {p:p,s:s,b:b};});
+  var od={ve:0,pr:1,ok:2,no:3};
+  R=R.filter(function(r){return COB.f==='all'||r.s.c===COB.f;}).sort(function(a,b){return od[a.s.c]-od[b.s.c]||a.s.o-b.s.o||String(a.p.name).localeCompare(String(b.p.name));});
+  var h='<div class="cb-kp"><div><span>'+tr('Cobrado en')+' '+cobMes(now).toLowerCase()+'</span><b class="g">'+cobSums(got)+'</b></div><div><span>'+tr('Por cobrar')+'</span><b>'+cobSums(owe)+'</b></div><div><span>'+tr('Con deuda')+'</span><b class="'+(nl?'r':'')+'">'+nl+'</b></div></div>';
+  h+='<div class="cb-fl">'+[['all','Todos'],['ve','Con deuda'],['pr','Por vencer'],['ok','Al día'],['no','Sin plan']].map(function(f){return '<button class="'+(COB.f===f[0]?'on':'')+'" onclick="COB.f=\''+f[0]+'\';cobMain()">'+tr(f[1])+' <i>'+cnt[f[0]]+'</i></button>';}).join('')+'</div>';
+  if(!R.length)return h+'<div class="cb-empty">'+tr('No hay alumnos en este grupo.')+'</div>';
+  return h+R.map(function(r){var p=r.p,w=cobWho(p),plan=r.b&&r.b.kind!=='none';
+    var rem=r.s.c==='ve'&&p.trainer_id!==MY_UID&&COB.mem.length>1;
+    return '<div class="cb-row">'+cobAv(p)+'<button class="cb-nm" onclick="cobFicha(\''+p.id+'\')"><b>'+wlEsc(p.name)+'</b><span>'+wlEsc(cobPlanTxt(r.b))+(w?' · '+wlEsc(w):'')+'</span></button><span class="cb-st '+r.s.c+'">'+wlEsc(r.s.t)+'</span>'
+      +'<div class="cb-ac">'+(rem?'<button class="cb-btn s" title="'+tr('Le manda un aviso al profe')+'" onclick="cobRemind(\''+p.id+'\',this)">'+tr('Recordar')+'</button>':'')+'<button class="cb-btn" onclick="'+(plan?'cobPago':'cobFicha')+'(\''+p.id+'\')">'+(plan?'+ '+tr('Pago'):tr('Cargar plan'))+'</button></div></div>';}).join('');
+}
+function cobGridHtml(){
+  var now=isoToday().slice(0,7),Y=COB.yr||+now.slice(0,4),ms=[];for(var i=1;i<=12;i++)ms.push(Y+'-'+('0'+i).slice(-2));
+  var L=cobList().filter(function(p){var b=COB.bill[p.id];return (b&&b.kind!=='none')||(COB.pay[p.id]||[]).length;}).sort(function(a,b){return String(a.name).localeCompare(String(b.name));});
+  var h='<div class="cb-yr"><button class="pdc-nav" aria-label="'+tr('Año anterior')+'" onclick="COB.yr='+(Y-1)+';cobMain()">‹</button><b>'+Y+'</b><button class="pdc-nav" aria-label="'+tr('Año siguiente')+'" onclick="COB.yr='+(Y+1)+';cobMain()">›</button></div>';
+  if(!L.length)return h+'<div class="cb-empty">'+tr('Cargá el plan de tus alumnos en la pestaña Alumnos y acá vas a ver el año completo.')+'</div>';
+  h+='<div class="cb-lg"><span class="g">✓ '+tr('Pagado')+'</span><span class="y">½ '+tr('Pagó una parte')+'</span><span class="r">✕ '+tr('Debe')+'</span><span>+ '+tr('Tocá para cobrar')+'</span></div>';
+  var T={};
+  var body=L.map(function(p){var b=COB.bill[p.id]||{kind:'none'},s0=String(b.start_date||'').slice(0,7);
+    return '<tr><td><button class="cb-nm" onclick="cobFicha(\''+p.id+'\')"><b>'+wlEsc(p.name)+'</b><span>'+wlEsc(cobPlanTxt(b))+'</span></button></td>'+ms.map(function(ym){
+      (COB.pay[p.id]||[]).forEach(function(x){if(x.waived)return;var k=x.kind==='month'?x.period:String(x.paid_on).slice(0,7);if(k===ym){T[ym]=T[ym]||{};T[ym][x.currency]=(T[ym][x.currency]||0)+(+x.amount);}});
+      var c='n',g='·',go='';
+      if(b.kind==='pack'){var pk=(COB.pay[p.id]||[]).some(function(x){return x.kind==='pack'&&String(x.paid_on).slice(0,7)===ym;});
+        if(pk){c='p';g='✓';go='cobFicha(\''+p.id+'\')';}
+        else if(ym===now){c='a';g='+';go='cobPago(\''+p.id+'\')';}}
+      else{var m=cobMonth(p.id,ym);
+        if(m.st==='p'){c='p';g='✓';go='cobFicha(\''+p.id+'\')';}
+        else if(m.st==='w'){c='w';g='–';go='cobFicha(\''+p.id+'\')';}
+        else if(m.st==='h'){c='h';g='½';go='cobPago(\''+p.id+'\',\''+ym+'\')';}
+        else if(b.kind==='month'&&s0&&ym>=s0&&+b.price>0){var late=cobDue(b,ym)<isoToday();c=late?'d':(ym===now?'a':'f');g=late?'✕':'+';go='cobPago(\''+p.id+'\',\''+ym+'\')';}}
+      return '<td><button class="cb-c '+c+'"'+(go?' onclick="'+go+'"':' disabled')+' aria-label="'+wlEsc(p.name)+', '+cobMes(ym)+'">'+g+'</button></td>';}).join('')+'</tr>';}).join('');
+  return h+'<div class="cb-gw"><table><thead><tr><th>'+tr('Alumno')+'</th>'+ms.map(function(ym){return '<th'+(ym===now?' class="now"':'')+'>'+cobMes(ym).slice(0,3)+'</th>';}).join('')+'</tr></thead><tbody>'+body+'</tbody><tfoot><tr><td>'+tr('Total del mes')+'</td>'+ms.map(function(ym){return '<td>'+cobSums(T[ym]||{})+'</td>';}).join('')+'</tr></tfoot></table></div>';
+}
+
+/* ---- ventanas ---- */
+function cobModal(html){var o=document.getElementById('modal-cobro');if(!o){o=document.createElement('div');o.id='modal-cobro';o.className='modal-overlay';o.onclick=function(e){if(e.target===o)cobClose();};document.body.appendChild(o);}
+  o.innerHTML='<div class="modal"><div class="modal-handle"></div>'+html+'</div>';o.classList.add('open');}
+function cobClose(){var o=document.getElementById('modal-cobro');if(o)o.classList.remove('open');}
+function cobP(pid){return COB.pl.find(function(p){return p.id===pid;});}
+function cobSeg(id,opts,val,fn){return '<div class="cb-sg" id="'+id+'" data-v="'+wlEsc(val||'')+'">'+opts.map(function(o){return '<button type="button" class="'+(o[0]===val?'on':'')+'" data-v="'+wlEsc(o[0])+'" onclick="cobSegSet(this);'+(fn||'')+'">'+wlEsc(o[1])+'</button>';}).join('')+'</div>';}
+function cobSegSet(b){var w=b.parentNode;w.dataset.v=b.dataset.v;w.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});}
+function cobV(id){var e=document.getElementById(id);return e?(e.classList.contains('cb-sg')?e.dataset.v:e.value):'';}
+function cobMets(v){return cobSeg('cb-met',COB_MET.map(function(m){return [m,tr(m)];}),v);}
+
+var COBP=null;
+function cobPago(pid,ym,rest){
+  var p=cobP(pid),b=COB.bill[pid];if(!p||!b||b.kind==='none'){cobFicha(pid);return;}
+  var s=cobSt(pid),last=(COB.pay[pid]||[]).filter(function(x){return x.method;}).sort(function(a,c){return a.paid_on<c.paid_on?1:-1;})[0];
+  var h='<h3 style="margin-top:0">'+tr('Registrar pago')+'</h3><div class="cb-hint"><b>'+wlEsc(p.name)+'</b> · '+wlEsc(cobPlanTxt(b))+'</div>',amt;
+  if(b.kind==='month'){
+    ym=ym||(s.owe[0]&&s.owe[0].ym)||s.next||isoToday().slice(0,7);
+    var ops=s.owe.map(function(x){return x.ym;}),nx=cobYmAdd(isoToday().slice(0,7),0),s0=String(b.start_date).slice(0,7);if(nx<s0)nx=s0;
+    for(var i=0;i<12;i++){var y=cobYmAdd(nx,i),mm=cobMonth(pid,y);if(ops.indexOf(y)<0&&mm.rest>0)ops.push(y);}
+    if(ops.indexOf(ym)<0)ops.push(ym);ops.sort();
+    amt=cobMonth(pid,ym).rest||+b.price;
+    COBP={pid:pid,kind:'month'};
+    h+='<div class="cb-g2"><div class="form-row"><label>'+tr('Mes que paga')+'</label><select id="cb-ym" onchange="cobPagoYm()">'+ops.map(function(y){return '<option value="'+y+'"'+(y===ym?' selected':'')+'>'+cobMes(y)+' '+y.slice(0,4)+'</option>';}).join('')+'</select></div>';
+  }else{
+    var k=cobPack(pid);if(rest==null)rest=k.bal>0;
+    amt=rest?k.bal:+b.price;COBP={pid:pid,kind:'pack',rest:!!rest,bal:k.bal};
+    if(k.bal>0)h+='<div class="form-row">'+cobSeg('cb-pk',[['r',tr('Lo que falta del pack')],['n',tr('Pack nuevo')]],rest?'r':'n','cobPago(\''+pid+'\',null,cobV(\'cb-pk\')===\'r\')')+'</div>';
+    h+='<div class="cb-g2">'+(rest?'<div class="form-row"><label>'+tr('Concepto')+'</label><div class="cb-ro">'+tr('Resto del pack')+'</div></div>':'<div class="form-row"><label>'+tr('Sesiones')+'</label><input id="cb-ses" inputmode="numeric" value="'+(b.pack_size||10)+'"></div>');
+  }
+  COBP.due=amt;
+  h+='<div class="form-row"><label>'+tr('Monto')+' ('+(COB_CUR[b.currency]||b.currency)+')</label><input id="cb-amt" inputmode="decimal" value="'+String(amt).replace('.',',')+'" oninput="cobPartial()"></div></div>'
+    +'<label class="cb-part" id="cb-part" style="display:none"><input type="checkbox" id="cb-set"><span id="cb-part-t"></span></label>'
+    +'<div class="form-row"><label>'+tr('Método')+'</label>'+cobMets((last&&last.method)||b.method)+'</div>'
+    +'<div class="form-row"><label>'+tr('Fecha de pago')+'</label><input type="date" id="cb-date" required value="'+isoToday()+'"></div>'
+    +'<div class="form-row"><label>'+tr('Nota (opcional)')+'</label><input type="text" id="cb-note" maxlength="200" placeholder="'+tr('Ej: pagó la mitad')+'"></div>'
+    +'<div class="modal-btns"><button class="mbtn mbtn-cancel" onclick="cobClose()">'+tr('Cancelar')+'</button><button class="mbtn mbtn-save" id="cb-ok" onclick="cobPagoOk()">'+tr('Registrar pago')+'</button></div>'
+    +(b.kind==='month'?'<button class="cb-link" onclick="cobPagoOk(true)">'+tr('No cobrar este mes')+'</button>':'');
+  cobModal(h);
+}
+function cobPagoYm(){var m=cobMonth(COBP.pid,cobV('cb-ym')),b=COB.bill[COBP.pid];COBP.due=m.rest||+b.price;document.getElementById('cb-amt').value=String(COBP.due).replace('.',',');cobPartial();}
+function cobPartial(){var v=cobNum(cobV('cb-amt')),b=COB.bill[COBP.pid],on=v>0&&v<COBP.due-0.004;document.getElementById('cb-part').style.display=on?'flex':'none';if(on)document.getElementById('cb-part-t').textContent=tr('Dar por saldado. Si no lo marcás, quedan pendientes')+' '+cobFm(COBP.due-v,b.currency)+'.';else document.getElementById('cb-set').checked=false;}
+async function cobPagoOk(waive){
+  var c=COBP,b=COB.bill[c.pid],v=waive?0:cobNum(cobV('cb-amt'));
+  if(!waive&&!(v>0)){toast(tr('Poné un monto.'),'del');return;}
+  var set=!waive&&document.getElementById('cb-set').checked;
+  var row={player_id:c.pid,kind:c.kind,period:null,amount:v,expected:0,currency:b.currency,sessions:0,method:waive?null:(cobV('cb-met')||null),paid_on:cobV('cb-date')||isoToday(),note:cobV('cb-note').trim()||null,settled:set,waived:!!waive};
+  if(c.kind==='month'){row.period=cobV('cb-ym');var prev=(COB.pay[c.pid]||[]).filter(function(x){return x.kind==='month'&&x.period===row.period;});row.expected=prev.length?Math.max.apply(null,prev.map(function(x){return +x.expected||0;})):+b.price;}
+  else if(c.rest)row.expected=set?Math.round((v-c.bal)*100)/100:0;
+  else{var n=parseInt(cobV('cb-ses'),10);if(!(n>0)){toast(tr('Poné cuántas sesiones trae el pack.'),'del');return;}row.sessions=n;row.expected=set?v:Math.max(v,+b.price);}
+  var bt=document.getElementById('cb-ok');if(bt.disabled)return;bt.disabled=true;showSyncStatus('saving');
+  var r=await sb.from('payments').insert(row).select('*').single();
+  if(r.error){bt.disabled=false;showSyncStatus('error');showInfo(tr('No se pudo guardar.')+' '+r.error.message);return;}
+  showSyncStatus('ok');(COB.pay[c.pid]=COB.pay[c.pid]||[]).push(r.data);cobClose();cobSync();
+  toast(waive?tr('Ese mes no se cobra'):tr('Pago registrado'));
+}
+function cobSync(){cobBadge();if(cobVisible())cobMain();try{cobPanelCard();}catch(e){}}
+
+async function cobFicha(pid){
+  if(!COB.ok){await cobLoad(false);if(!COB.ok){showInfo(COB.err==='sql'?tr('Hay que correr una vez el archivo cobros.sql en Supabase → SQL Editor.'):tr('No se pudieron cargar los cobros.'));return;}}
+  var p=cobP(pid);if(!p){await cobLoad(false);p=cobP(pid);if(!p)return;}
+  var b=COB.bill[pid]||{},kind=b.kind&&b.kind!=='none'?b.kind:(COB.bill[pid]?'none':'month'),cur=b.currency;
+  if(!cur){try{cur=localStorage.getItem('pd_cob_cur');}catch(e){}cur=cur||'EUR';}
+  var L=(COB.pay[pid]||[]).slice().sort(function(x,y){return x.paid_on===y.paid_on?(x.created_at<y.created_at?1:-1):(x.paid_on<y.paid_on?1:-1);});
+  var st=String(b.start_date||isoToday()).slice(0,10),f=function(id,l,v,at){return '<div class="form-row"><label>'+tr(l)+'</label><input id="'+id+'" value="'+wlEsc(v==null?'':v)+'" '+(at||'')+'></div>';};
+  var h='<h3 style="margin-top:0">'+wlEsc(p.name)+'</h3>'
+    +'<div class="form-row"><label>'+tr('Cómo cobra')+'</label>'+cobSeg('cf-kind',[['month',tr('Por mes')],['pack',tr('Pack de sesiones')],['none',tr('Sin plan')]],kind,'cobFichaKind()')+'</div>'
+    +'<div id="cf-plan"><div class="cb-g2">'+f('cf-price','Precio',b.price?String(+b.price).replace('.',','):'','inputmode="decimal" placeholder="120"')
+    +'<div class="form-row"><label>'+tr('Moneda')+'</label><select id="cf-cur">'+Object.keys(COB_CUR).map(function(c){return '<option value="'+c+'"'+(c===cur?' selected':'')+'>'+c+' · '+COB_CUR[c]+'</option>';}).join('')+'</select></div>'
+    +'<div id="cf-m">'+f('cf-day','Día de cobro',b.due_day||+st.slice(8,10),'inputmode="numeric"')+'</div><div id="cf-p">'+f('cf-size','Sesiones del pack',b.pack_size||10,'inputmode="numeric"')+'</div>'
+    +'<div class="form-row"><label id="cf-sl"></label><input type="date" id="cf-start" required value="'+st+'"></div></div>'
+    +'<div id="cf-use"></div></div>'
+    +'<div class="cb-g2">'+f('cf-tel','Teléfono',b.phone,'type="tel" inputmode="tel" maxlength="40"')+f('cf-city','Ciudad',b.city,'maxlength="80"')+'</div>'
+    +'<div class="form-row"><label>'+tr('Nota privada (el alumno no la ve)')+'</label><textarea id="cf-note" rows="2" maxlength="600" placeholder="'+tr('Ej: le paga el representante')+'">'+wlEsc(b.note||'')+'</textarea></div>'
+    +'<div class="modal-btns"><button class="mbtn mbtn-cancel" onclick="cobClose()">'+tr('Cerrar')+'</button><button class="mbtn mbtn-save" id="cf-ok" onclick="cobFichaOk(\''+pid+'\')">'+tr('Guardar')+'</button></div>'
+    +(L.length?'<div class="cb-hh">'+tr('Historial de pagos')+'</div>'+L.slice(0,60).map(function(x){return '<div class="cb-hi"><div><b>'+(x.kind==='month'?cobMes(x.period)+' '+x.period.slice(0,4):(x.sessions?tr('Pack de')+' '+x.sessions:tr('Resto del pack')))+'</b><span>'+(x.waived?tr('No se cobra'):cobD(String(x.paid_on))+(x.method?' · '+wlEsc(tr(x.method)):''))+(x.note?' · '+wlEsc(x.note):'')+'</span></div><b>'+(x.waived?'—':cobFm(x.amount,x.currency))+'</b><button aria-label="'+tr('Borrar')+'" onclick="cobDel(\''+pid+'\',\''+x.id+'\')">×</button></div>';}).join(''):'');
+  cobModal(h);COBF={pid:pid,adj:+b.pack_adj||0};cobFichaKind();
+}
+var COBF=null;
+function cobFichaKind(){
+  var k=cobV('cf-kind'),q=function(i,on){document.getElementById(i).style.display=on?'':'none';},b=COB.bill[COBF.pid]||{};
+  q('cf-plan',k!=='none');q('cf-m',k==='month');q('cf-p',k==='pack');
+  document.getElementById('cf-sl').textContent=tr(k==='pack'?'Descontar sesiones desde':'Cobrar desde');
+  var u=document.getElementById('cf-use');
+  if(k==='pack'&&b.kind==='pack'){var c=cobPack(COBF.pid),used=(COB.used[COBF.pid]||0)+COBF.adj;
+    u.innerHTML='<div class="cb-use"><div><b>'+used+' '+tr('de')+' '+c.tot+'</b><span>'+tr('sesiones usadas. Se descuentan solas al entrenar; corregí acá si hizo alguna sin marcarla.')+'</span></div><button onclick="cobAdj(-1)" aria-label="'+tr('Una menos')+'">−</button><button onclick="cobAdj(1)" aria-label="'+tr('Una más')+'">+</button></div>';}
+  else u.innerHTML=k==='pack'?'<div class="cb-hint">'+tr('Las sesiones se descuentan solas cada vez que el alumno completa un entrenamiento.')+'</div>':'';
+}
+function cobAdj(n){if((COB.used[COBF.pid]||0)+COBF.adj+n<0)return;COBF.adj+=n;cobFichaKind();}
+async function cobFichaOk(pid){
+  var old=COB.bill[pid]||{},k=cobV('cf-kind'),pr=cobNum(cobV('cf-price'));
+  if(k!=='none'&&!(pr>=0)){toast(tr('Poné el precio.'),'del');return;}
+  var sz=parseInt(cobV('cf-size'),10)||0;if(k==='pack'&&!(sz>0)){toast(tr('Poné cuántas sesiones trae el pack.'),'del');return;}
+  var row={player_id:pid,kind:k,price:pr>=0?pr:(+old.price||0),currency:cobV('cf-cur'),due_day:Math.min(31,Math.max(1,parseInt(cobV('cf-day'),10)||1)),start_date:cobV('cf-start')||isoToday(),pack_size:sz,pack_adj:COBF.adj,method:old.method||null,phone:cobV('cf-tel').trim()||null,city:cobV('cf-city').trim()||null,note:cobV('cf-note').trim()||null,updated_at:new Date().toISOString()};
+  /* Vuelve a cobrar después de una pausa o cambia de tipo: arranca de cero, sin arrastrar meses ni packs viejos */
+  if(old.kind&&old.kind!==k&&k!=='none'){
+    if(row.start_date===String(old.start_date).slice(0,10))row.start_date=isoToday();
+    if(k==='pack')row.pack_adj=(COB.pay[pid]||[]).reduce(function(a,x){return a+(x.kind==='pack'?+x.sessions||0:0);},0);
+  }
+  var bt=document.getElementById('cf-ok');if(bt.disabled)return;bt.disabled=true;showSyncStatus('saving');
+  var r=await sb.from('billing').upsert(row,{onConflict:'player_id'});
+  if(r.error){bt.disabled=false;showSyncStatus('error');showInfo(tr('No se pudo guardar.')+' '+r.error.message);return;}
+  showSyncStatus('ok');COB.bill[pid]=row;try{localStorage.setItem('pd_cob_cur',row.currency);}catch(e){}
+  if(k==='pack'){try{await cobUsed([pid]);}catch(e){}}
+  cobClose();cobSync();toast(tr('Ficha guardada'));
+}
+function cobDel(pid,id){askConfirm('¿Borrar este pago del historial?',async function(){
+  showSyncStatus('saving');var r=await sb.from('payments').delete().eq('id',id);
+  if(r.error){showSyncStatus('error');showInfo(tr('No se pudo guardar.')+' '+r.error.message);return;}
+  showSyncStatus('ok');COB.pay[pid]=(COB.pay[pid]||[]).filter(function(x){return x.id!==id;});cobSync();cobFicha(pid);
+},{danger:true,okLabel:'Borrar'});}
+/* El dueño le recuerda al profe: queda en su campana y le llega el aviso al dispositivo */
+async function cobRemind(pid,bt){
+  var p=cobP(pid),s=cobSt(pid);if(!p||bt.disabled)return;bt.disabled=true;
+  var r;try{r=await sb.rpc('billing_remind',{p_player:pid,p_body:s.t});}catch(e){r={error:e};}
+  if(r.error){bt.disabled=false;showInfo(tr('No se pudo mandar.')+' '+r.error.message);return;}
+  bt.textContent=tr('Avisado')+' ✓';
+  if(r.data===false){toast(tr('Ya se lo recordaste hoy'));return;}
+  toast(tr('Le avisamos al profe'));
+  try{sb.functions.invoke('send-push',{body:{to:'teammate',trainer_id:p.trainer_id,title:tr('Cobro pendiente')+': '+p.name,body:s.t,url:'/'}});}catch(e){}
+}
+/* Aviso arriba del Panel (se puede cerrar por hoy) */
+function cobPanelCard(){
+  var o=document.getElementById('cob-card');if(o)o.remove();
+  if(!isCoach||PLAYER_MODE||!COB.ok)return;var L=cobLate();if(!L.length)return;
+  var key=isoToday()+':'+L.length;try{if(localStorage.getItem('pd_cob_hide')===key)return;}catch(e){}
+  var pv=document.getElementById('panel-view');if(!pv)return;
+  var el=document.createElement('div');el.id='cob-card';el.className='pushh-card';
+  el.innerHTML='<i>'+EI('ticket')+'</i><div><b>'+L.length+' '+tr(L.length===1?'alumno con deuda':'alumnos con deuda')+'</b><small>'+wlEsc(L.slice(0,3).map(function(p){return p.name;}).join(', ')+(L.length>3?' +'+(L.length-3):''))+'</small><button type="button" class="pushh-btn" onclick="COB.tab=\'l\';COB.f=\'ve\';sideNav(\'cobros\')">'+tr('Ver cobros')+'</button></div><button type="button" class="pushh-x" aria-label="'+tr('Cerrar')+'" onclick="try{localStorage.setItem(\'pd_cob_hide\',\''+key+'\');}catch(e){}this.parentNode.remove();">×</button>';
+  pv.insertBefore(el,pv.firstChild);
+}
+(function(){var _rp=renderPanel;renderPanel=function(){var r=_rp.apply(this,arguments);try{cobPanelCard();}catch(e){}return r;};})();
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&cobVisible()&&!document.querySelector('#modal-cobro.open'))cobLoad(false);});
 
 /* ===================== EQUIPO: panel del dueño / coordinador =====================
    Roles: Dueño (orgs.owner_id) · Coordinador (trainers.org_role='coord') · Profe.
@@ -14988,6 +15360,107 @@ function teamBanner(){
 }
 
 /* ===== i18n: claves nuevas y correcciones (revisión nov-2026) ===== */
+STATIC_I18N["Cobros"]=STATIC_I18N["Cobros"]||["Payments", "Pagamenti"];
+STATIC_I18N["Planes y pagos de tus alumnos"]=STATIC_I18N["Planes y pagos de tus alumnos"]||["Your clients’ plans and payments", "Piani e pagamenti dei tuoi atleti"];
+STATIC_I18N["Sin plan"]=STATIC_I18N["Sin plan"]||["No plan", "Senza piano"];
+STATIC_I18N["Falta"]=STATIC_I18N["Falta"]||["Owes", "Mancano"];
+STATIC_I18N["Pack sin pagar"]=STATIC_I18N["Pack sin pagar"]||["Pack not paid", "Pacchetto non pagato"];
+STATIC_I18N["Pack terminado"]=STATIC_I18N["Pack terminado"]||["Pack finished", "Pacchetto finito"];
+STATIC_I18N["Queda"]=STATIC_I18N["Queda"]||["Only", "Resta"];
+STATIC_I18N["Quedan"]=STATIC_I18N["Quedan"]||["Left:", "Restano"];
+STATIC_I18N["Sin cargo"]=STATIC_I18N["Sin cargo"]||["Free", "Gratis"];
+STATIC_I18N["Debe"]=STATIC_I18N["Debe"]||["Owes", "Deve"];
+STATIC_I18N["Venció ayer"]=STATIC_I18N["Venció ayer"]||["Due yesterday", "Scaduto ieri"];
+STATIC_I18N["días de atraso"]=["days overdue","giorni di ritardo"];
+STATIC_I18N["Vence hoy"]=STATIC_I18N["Vence hoy"]||["Due today", "Scade oggi"];
+STATIC_I18N["Vence mañana"]=STATIC_I18N["Vence mañana"]||["Due tomorrow", "Scade domani"];
+STATIC_I18N["Vence el"]=STATIC_I18N["Vence el"]||["Due", "Scade il"];
+STATIC_I18N["Al día"]=STATIC_I18N["Al día"]||["Up to date", "In regola"];
+STATIC_I18N["Mi alumno"]=STATIC_I18N["Mi alumno"]||["My client", "Mio atleta"];
+STATIC_I18N["Cargá su plan y su precio"]=STATIC_I18N["Cargá su plan y su precio"]||["Add their plan and price", "Inserisci piano e prezzo"];
+STATIC_I18N["Pack de"]=STATIC_I18N["Pack de"]||["Pack of", "Pacchetto da"];
+STATIC_I18N["Mensual"]=STATIC_I18N["Mensual"]||["Monthly", "Mensile"];
+STATIC_I18N["Falta activar Cobros en la base"]=STATIC_I18N["Falta activar Cobros en la base"]||["Payments isn’t enabled in the database yet", "Pagamenti non è ancora attivo nel database"];
+STATIC_I18N["Hay que correr una vez el archivo cobros.sql en Supabase → SQL Editor."]=STATIC_I18N["Hay que correr una vez el archivo cobros.sql en Supabase → SQL Editor."]||["Run the cobros.sql file once in Supabase → SQL Editor.", "Esegui una volta il file cobros.sql in Supabase → SQL Editor."];
+STATIC_I18N["No se pudieron cargar los cobros."]=STATIC_I18N["No se pudieron cargar los cobros."]||["Payments couldn’t be loaded.", "Impossibile caricare i pagamenti."];
+STATIC_I18N["Reintentar"]=STATIC_I18N["Reintentar"]||["Try again", "Riprova"];
+STATIC_I18N["Todavía no tenés alumnos."]=STATIC_I18N["Todavía no tenés alumnos."]||["You don’t have any clients yet.", "Non hai ancora atleti."];
+STATIC_I18N["Cobro rápido"]=STATIC_I18N["Cobro rápido"]||["Quick view", "Vista rapida"];
+STATIC_I18N["Todo el equipo"]=STATIC_I18N["Todo el equipo"]||["Whole team", "Tutto il team"];
+STATIC_I18N["Mis alumnos"]=STATIC_I18N["Mis alumnos"]||["My clients", "I miei atleti"];
+STATIC_I18N["Cobrado en"]=STATIC_I18N["Cobrado en"]||["Received in", "Incassato a"];
+STATIC_I18N["Por cobrar"]=STATIC_I18N["Por cobrar"]||["To collect", "Da incassare"];
+STATIC_I18N["Con deuda"]=STATIC_I18N["Con deuda"]||["Owing", "In debito"];
+STATIC_I18N["Por vencer"]=STATIC_I18N["Por vencer"]||["Due soon", "In scadenza"];
+STATIC_I18N["No hay alumnos en este grupo."]=STATIC_I18N["No hay alumnos en este grupo."]||["No clients in this group.", "Nessun atleta in questo gruppo."];
+STATIC_I18N["Le manda un aviso al profe"]=STATIC_I18N["Le manda un aviso al profe"]||["Sends the coach a notification", "Invia un avviso al coach"];
+STATIC_I18N["Recordar"]=STATIC_I18N["Recordar"]||["Remind", "Ricorda"];
+STATIC_I18N["Pago"]=STATIC_I18N["Pago"]||["Payment", "Pagamento"];
+STATIC_I18N["Registrá un cobro"]=STATIC_I18N["Registrá un cobro"]||["Log a payment", "Registra un incasso"];
+STATIC_I18N["Cargar plan"]=STATIC_I18N["Cargar plan"]||["Add plan", "Aggiungi piano"];
+STATIC_I18N["Año anterior"]=STATIC_I18N["Año anterior"]||["Previous year", "Anno precedente"];
+STATIC_I18N["Año siguiente"]=STATIC_I18N["Año siguiente"]||["Next year", "Anno successivo"];
+STATIC_I18N["Cargá el plan de tus alumnos en la pestaña Alumnos y acá vas a ver el año completo."]=STATIC_I18N["Cargá el plan de tus alumnos en la pestaña Alumnos y acá vas a ver el año completo."]||["Add your clients’ plans in the Clients tab and you’ll see the whole year here.", "Inserisci i piani nella scheda Atleti e qui vedrai tutto l’anno."];
+STATIC_I18N["Pagado"]=STATIC_I18N["Pagado"]||["Paid", "Pagato"];
+STATIC_I18N["Pagó una parte"]=STATIC_I18N["Pagó una parte"]||["Part paid", "Pagato in parte"];
+STATIC_I18N["Tocá para cobrar"]=STATIC_I18N["Tocá para cobrar"]||["Tap to log a payment", "Tocca per registrare"];
+STATIC_I18N["Total del mes"]=STATIC_I18N["Total del mes"]||["Month total", "Totale del mese"];
+STATIC_I18N["Registrar pago"]=STATIC_I18N["Registrar pago"]||["Log payment", "Registra pagamento"];
+STATIC_I18N["Mes que paga"]=STATIC_I18N["Mes que paga"]||["Month being paid", "Mese pagato"];
+STATIC_I18N["Lo que falta del pack"]=STATIC_I18N["Lo que falta del pack"]||["Rest of the pack", "Saldo del pacchetto"];
+STATIC_I18N["Pack nuevo"]=STATIC_I18N["Pack nuevo"]||["New pack", "Nuovo pacchetto"];
+STATIC_I18N["Concepto"]=STATIC_I18N["Concepto"]||["For", "Causale"];
+STATIC_I18N["Resto del pack"]=STATIC_I18N["Resto del pack"]||["Rest of the pack", "Saldo del pacchetto"];
+STATIC_I18N["Monto"]=STATIC_I18N["Monto"]||["Amount", "Importo"];
+STATIC_I18N["Método"]=STATIC_I18N["Método"]||["Method", "Metodo"];
+STATIC_I18N["Fecha de pago"]=STATIC_I18N["Fecha de pago"]||["Payment date", "Data del pagamento"];
+STATIC_I18N["Nota (opcional)"]=STATIC_I18N["Nota (opcional)"]||["Note (optional)", "Nota (facoltativa)"];
+STATIC_I18N["Ej: pagó la mitad"]=STATIC_I18N["Ej: pagó la mitad"]||["E.g. paid half", "Es: ha pagato metà"];
+STATIC_I18N["No cobrar este mes"]=STATIC_I18N["No cobrar este mes"]||["Don’t charge this month", "Non far pagare questo mese"];
+STATIC_I18N["Dar por saldado. Si no lo marcás, quedan pendientes"]=STATIC_I18N["Dar por saldado. Si no lo marcás, quedan pendientes"]||["Mark as fully paid. Otherwise this stays outstanding:", "Segna come saldato. Altrimenti restano da pagare"];
+STATIC_I18N["Poné un monto."]=STATIC_I18N["Poné un monto."]||["Enter an amount.", "Inserisci un importo."];
+STATIC_I18N["Poné cuántas sesiones trae el pack."]=STATIC_I18N["Poné cuántas sesiones trae el pack."]||["Enter how many sessions the pack has.", "Inserisci quante sessioni ha il pacchetto."];
+STATIC_I18N["Poné el precio."]=STATIC_I18N["Poné el precio."]||["Enter the price.", "Inserisci il prezzo."];
+STATIC_I18N["No se pudo guardar."]=STATIC_I18N["No se pudo guardar."]||["Couldn’t save.", "Impossibile salvare."];
+STATIC_I18N["Ese mes no se cobra"]=STATIC_I18N["Ese mes no se cobra"]||["That month won’t be charged", "Quel mese non si paga"];
+STATIC_I18N["Pago registrado"]=STATIC_I18N["Pago registrado"]||["Payment logged", "Pagamento registrato"];
+STATIC_I18N["Cómo cobra"]=STATIC_I18N["Cómo cobra"]||["Billing", "Modalità"];
+STATIC_I18N["Por mes"]=STATIC_I18N["Por mes"]||["Monthly", "Al mese"];
+STATIC_I18N["Pack de sesiones"]=STATIC_I18N["Pack de sesiones"]||["Session pack", "Pacchetto di sessioni"];
+STATIC_I18N["Precio"]=STATIC_I18N["Precio"]||["Price", "Prezzo"];
+STATIC_I18N["Moneda"]=STATIC_I18N["Moneda"]||["Currency", "Valuta"];
+STATIC_I18N["Día de cobro"]=STATIC_I18N["Día de cobro"]||["Due day", "Giorno di scadenza"];
+STATIC_I18N["Sesiones del pack"]=STATIC_I18N["Sesiones del pack"]||["Sessions in the pack", "Sessioni del pacchetto"];
+STATIC_I18N["Teléfono"]=STATIC_I18N["Teléfono"]||["Phone", "Telefono"];
+STATIC_I18N["Ciudad"]=STATIC_I18N["Ciudad"]||["City", "Città"];
+STATIC_I18N["Nota privada (el alumno no la ve)"]=STATIC_I18N["Nota privada (el alumno no la ve)"]||["Private note (the client can’t see it)", "Nota privata (l’atleta non la vede)"];
+STATIC_I18N["Ej: le paga el representante"]=STATIC_I18N["Ej: le paga el representante"]||["E.g. paid by the agent", "Es: paga il procuratore"];
+STATIC_I18N["Historial de pagos"]=STATIC_I18N["Historial de pagos"]||["Payment history", "Storico pagamenti"];
+STATIC_I18N["No se cobra"]=STATIC_I18N["No se cobra"]||["Not charged", "Non si paga"];
+STATIC_I18N["Descontar sesiones desde"]=STATIC_I18N["Descontar sesiones desde"]||["Count sessions from", "Scala le sessioni dal"];
+STATIC_I18N["Cobrar desde"]=STATIC_I18N["Cobrar desde"]||["Charge from", "Fai pagare dal"];
+STATIC_I18N["sesiones usadas. Se descuentan solas al entrenar; corregí acá si hizo alguna sin marcarla."]=STATIC_I18N["sesiones usadas. Se descuentan solas al entrenar; corregí acá si hizo alguna sin marcarla."]||["sessions used. They count automatically after each workout; adjust here if one wasn’t logged.", "sessioni usate. Si scalano da sole a ogni allenamento; correggi qui se una non è stata segnata."];
+STATIC_I18N["Una menos"]=STATIC_I18N["Una menos"]||["One less", "Una in meno"];
+STATIC_I18N["Una más"]=STATIC_I18N["Una más"]||["One more", "Una in più"];
+STATIC_I18N["Las sesiones se descuentan solas cada vez que el alumno completa un entrenamiento."]=STATIC_I18N["Las sesiones se descuentan solas cada vez que el alumno completa un entrenamiento."]||["Sessions are deducted automatically each time the client completes a workout.", "Le sessioni si scalano da sole ogni volta che l’atleta completa un allenamento."];
+STATIC_I18N["Ficha guardada"]=STATIC_I18N["Ficha guardada"]||["Saved", "Scheda salvata"];
+STATIC_I18N["¿Borrar este pago del historial?"]=STATIC_I18N["¿Borrar este pago del historial?"]||["Delete this payment from the history?", "Eliminare questo pagamento dallo storico?"];
+STATIC_I18N["No se pudo mandar."]=STATIC_I18N["No se pudo mandar."]||["Couldn’t send.", "Impossibile inviare."];
+STATIC_I18N["Avisado"]=STATIC_I18N["Avisado"]||["Sent", "Avvisato"];
+STATIC_I18N["Ya se lo recordaste hoy"]=STATIC_I18N["Ya se lo recordaste hoy"]||["You already reminded them today", "Gliel’hai già ricordato oggi"];
+STATIC_I18N["Le avisamos al profe"]=STATIC_I18N["Le avisamos al profe"]||["The coach has been notified", "Abbiamo avvisato il coach"];
+STATIC_I18N["Cobro pendiente"]=STATIC_I18N["Cobro pendiente"]||["Payment due", "Pagamento in sospeso"];
+STATIC_I18N["alumno con deuda"]=STATIC_I18N["alumno con deuda"]||["client owing", "atleta in debito"];
+STATIC_I18N["alumnos con deuda"]=STATIC_I18N["alumnos con deuda"]||["clients owing", "atleti in debito"];
+STATIC_I18N["Ver cobros"]=STATIC_I18N["Ver cobros"]||["View payments", "Vedi pagamenti"];
+STATIC_I18N["Plan, precio y pagos"]=STATIC_I18N["Plan, precio y pagos"]||["Plan, price and payments", "Piano, prezzo e pagamenti"];
+STATIC_I18N["Efectivo"]=STATIC_I18N["Efectivo"]||["Cash", "Contanti"];
+STATIC_I18N["Transferencia"]=STATIC_I18N["Transferencia"]||["Bank transfer", "Bonifico"];
+STATIC_I18N["Tarjeta"]=STATIC_I18N["Tarjeta"]||["Card", "Carta"];
+STATIC_I18N["Otro"]=STATIC_I18N["Otro"]||["Other", "Altro"];
+STATIC_I18N["meses"]=STATIC_I18N["meses"]||["months", "mesi"];
+STATIC_I18N["sesión"]=STATIC_I18N["sesión"]||["session left", "sessione"];
+STATIC_I18N["¿Eliminar este alumno? Se borran también su plan, su progreso y sus pagos."]=STATIC_I18N["¿Eliminar este alumno? Se borran también su plan, su progreso y sus pagos."]||["Delete this client? Their plan, progress and payments will also be deleted.", "Eliminare questo atleta? Verranno eliminati anche piano, progressi e pagamenti."];
 STATIC_I18N["SIN CONFIRMAR"]=["UNCONFIRMED","NON CONFERMATA"];
 STATIC_I18N["sin confirmar"]=["unconfirmed","non confermate"];
 STATIC_I18N["por recorrido"]=["by bar travel","per escursione"];
