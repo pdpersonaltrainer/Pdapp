@@ -1104,7 +1104,7 @@ html.lv-open body{overflow:hidden;}
 @keyframes pdPopIn{from{opacity:0}to{opacity:1}}
 [id^="screen-"]{animation:pdScrIn .24s ease-out backwards;}
 [id^="screen-"]>header+div,[id^="screen-"]>.sub-tabs+div{animation:pdRise .3s cubic-bezier(.2,.8,.2,1) backwards;}
-.modal-overlay{opacity:0;transition:opacity .22s ease,display .22s allow-discrete;}
+.modal-overlay{opacity:0;transition:opacity .22s ease,display .22s allow-discrete;bottom:var(--vvfix,0px);}
 .modal-overlay.open{opacity:1;}
 .modal-overlay:not(.open){pointer-events:none;}
 /* se anima 'top' y no 'transform': en iPhone un transform deja el cursor de los campos corrido */
@@ -2017,7 +2017,7 @@ html[data-theme="papel"] .pw-d i{background:rgba(20,22,26,0.05);}
     </div>
 
     <div style="margin-top:32px;border-top:1px solid var(--border2);padding-top:24px;">
-      <div style="margin:0 0 18px;"><div style="font-size:10px;color:var(--muted2);text-align:center;margin-bottom:14px;">PDapp v<span id="app-ver-lbl"></span></div>
+      <div style="margin:0 0 18px;"><div style="font-size:10px;color:var(--muted2);text-align:center;margin-bottom:14px;"><span onclick="pdBarInfo()" style="cursor:pointer;padding:8px;">PDapp v<span id="app-ver-lbl"></span></span></div>
       <div id="lang-title" style="display:none;font-size:10px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Idioma</div><div id="lang-sel-coach" style="display:none;gap:8px;"></div></div>
       <button onclick="openTutorial(isCoach?'coach':'athlete')" style="width:100%;padding:13px;border-radius:var(--rsm);border:1px solid var(--border2);background:var(--s2);color:var(--text);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;cursor:pointer;margin-bottom:10px;"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Tutorial / Ayuda</button>
       <button onclick="logout()" style="width:100%;padding:13px;border-radius:var(--rsm);border:1px solid rgba(255,107,107,0.4);background:rgba(255,107,107,0.08);color:#ff6b6b;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;cursor:pointer;">Cerrar sesi&#243;n</button>
@@ -3109,7 +3109,7 @@ var profilePhotoData=null;
 var TRAINER_ID=null;
 var PLAYER_MODE=false;
 /* ===== AUTO-ACTUALIZACIÓN ===== */
-var APP_VERSION='20261222-1';
+var APP_VERSION='20261229-1';
 (function(){
   try{
     setTimeout(function(){
@@ -5562,7 +5562,7 @@ function setTplFolder(f){tplFolder=f;renderTemplates();}
 function onTplSearch(){
   var el=document.getElementById('tpl-search');
   tplQuery=el?el.value.trim():'';
-  renderTemplates();
+  renderTemplates(true);
 }
 async function assignFolder(id){
   var t=TEMPLATES.find(function(x){return x.id===id;});if(!t)return;
@@ -5596,8 +5596,12 @@ async function doAssignFolder(id,folder){
   renderTemplates();
 }
 function _tplNorm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
-function renderTemplates(){
+/* onlyList: actualiza solo los resultados. El campo de búsqueda NO se vuelve a crear mientras se escribe
+   (en iPhone eso cerraba el teclado a cada letra). */
+function renderTemplates(onlyList){
   var el=document.getElementById('tpl-list');if(!el)return;
+  var _ts=document.getElementById('tpl-search');if(_ts&&document.activeElement===_ts)onlyList=true;
+  var _put=function(top,res){var r=document.getElementById('tpl-res');if(onlyList&&r)r.innerHTML=res;else el.innerHTML=top+'<div id="tpl-res">'+res+'</div>';};
   var own=TEMPLATES.filter(function(t){return t.trainer_id===MY_UID;});
   if(!own.length){el.innerHTML='<div style="text-align:center;color:var(--muted2);padding:30px 0;font-size:13px;">'+TT('tplEmpty')+'</div>';return;}
 
@@ -5626,11 +5630,10 @@ function renderTemplates(){
     return true;
   });
   if(!list.length){
-    el.innerHTML=chips+searchBox+'<div style="text-align:center;color:var(--muted2);padding:26px 0;font-size:13px;">'+tr('Ninguna sesión coincide.')+'</div>';
-    var _si=document.getElementById('tpl-search');if(_si&&tplQuery){_si.focus();_si.setSelectionRange(_si.value.length,_si.value.length);}
+    _put(chips+searchBox,'<div style="text-align:center;color:var(--muted2);padding:26px 0;font-size:13px;">'+tr('Ninguna sesión coincide.')+'</div>');
     return;
   }
-  el.innerHTML=chips+searchBox+list.map(function(t){
+  _put(chips+searchBox,list.map(function(t){
     var bl=(t.data.blocks||[]);var nEx=bl.reduce(function(a,b){return a+((b.exs||[]).length);},0);
     var mine=t.trainer_id===MY_UID;
     var baseTag=t.is_base&&!mine?'<span style="font-size:9px;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;color:var(--cm);border:1px solid var(--cm);border-radius:4px;padding:1px 6px;margin-left:8px;">Base</span>':'';
@@ -5640,7 +5643,7 @@ function renderTemplates(){
     var delBtn=mine?'<button onclick="delTemplate(this.dataset.id)" data-id="'+t.id+'" style="background:none;border:none;color:#ff6b6b;font-size:12px;font-weight:700;cursor:pointer;padding:6px 10px;">Eliminar</button>':'';
     var pubBtn=(mine&&isAdmin)?'<button onclick="togglePDBase(this.dataset.id)" data-id="'+t.id+'" style="background:none;border:1px solid '+(t.is_base?'var(--muted2)':'var(--mob)')+';color:'+(t.is_base?'var(--muted)':'var(--mob)')+';border-radius:var(--rsm);font-size:11px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;cursor:pointer;padding:8px 12px;">'+(t.is_base?'Quitar de PD':'Publicar como PD')+'</button>':'';
     return '<div style="background:var(--s);border:1px solid var(--border2);border-radius:var(--r);padding:14px 16px;margin-bottom:10px;"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;"><div style="flex:1;min-width:0;"><div style="font-family:Barlow Condensed,sans-serif;font-size:17px;font-weight:800;letter-spacing:0.02em;cursor:pointer;" onclick="previewTemplate(this.dataset.id)" data-id="'+t.id+'">'+t.name+baseTag+pdTag+'</div><div style="font-size:12px;color:var(--muted);margin-top:2px;">'+((t.folder||'').trim()?'<span style="color:var(--mob);">'+t.folder+'</span> &#183; ':'')+bl.length+' '+(bl.length!==1?TT('bloques'):TT('bloque'))+' &#183; '+nEx+' '+(nEx!==1?TT('ejercicios'):TT('ejercicio'))+'</div></div></div><div style="display:flex;gap:8px;margin-top:12px;border-top:1px solid var(--border2);padding-top:10px;flex-wrap:wrap;"><button onclick="previewTemplate(this.dataset.id)" data-id="'+t.id+'" style="flex:1;min-width:90px;background:var(--s2);color:var(--text);border:1px solid var(--border);border-radius:var(--rsm);padding:9px;font-family:Barlow Condensed,sans-serif;font-size:13px;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;cursor:pointer;">Ver</button><button onclick="pickTemplateTarget(this.dataset.id)" data-id="'+t.id+'" style="flex:1;min-width:130px;background:var(--mobfill);color:#0a0b0e;border:none;border-radius:var(--rsm);padding:9px;font-family:Barlow Condensed,sans-serif;font-size:13px;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;cursor:pointer;">Insertar en un d&#237;a</button>'+(mine?'<button class="tpl-more" onclick="tplMenu(this.dataset.id,this)" data-id="'+t.id+'" aria-label="'+tr('Más opciones')+'"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>':'')+'</div></div>';
-  }).join('');
+  }).join(''));
 }
 /* Menú "⋯" de cada sesión: Duplicar, Carpeta, Publicar como PD (admin), Eliminar */
 function tplMenuClose(){var m=document.getElementById('tpl-menu');if(m)m.remove();document.removeEventListener('pointerdown',_tplMenuOut,true);window.removeEventListener('scroll',tplMenuClose,true);}
@@ -14714,58 +14717,58 @@ function pushHealthRender(){
 }
 (function(){var _rp=renderPanel;renderPanel=function(){var r=_rp.apply(this,arguments);try{pushHealthRender();}catch(e){}return r;};})();
 
-/* ===================== VIGILANTE DE LA BARRA DE ABAJO (iOS / iPadOS) =====================
-   Error conocido de iOS: cuando la ventana cambia de tamaño un instante (teclado, FaceTime con la
-   ventanita flotante, Split View, volver de otra app), Safari puede dejar la barra de abajo y los
-   botones flotantes "colgados" en el medio de la pantalla. Este vigilante mide dónde quedó la barra
-   y, si no está pegada al borde de abajo de lo que se ve, la reacomoda sola. */
+/* ===================== BARRA DE ABAJO EN iPHONE / iPAD =====================
+   Error de iOS 26 (WebKit 297779): después de cerrar el teclado, el iPhone sigue informando una pantalla
+   más chica o corrida (visualViewport / innerHeight viejos) y dibuja lo que va fijo abajo en el medio.
+   Por eso NO se usa esa altura como referencia: con la app instalada, el alto real sale de 100lvh, que no
+   depende del teclado. Una regla invisible (#vv-probe) fija a bottom:0 muestra dónde cree iOS que está el borde:
+     faltante = (alto real + corrimiento) - borde según iOS   → si es grande, se baja todo esa distancia.
+   No acumula correcciones: se calcula de cero cada vez, así que cuando iOS se acomoda vuelve solo a 0. */
 (function(){
-  var fixPx=0,busy=false,tmr=null;
-  function setFix(v){fixPx=Math.max(-3000,Math.min(3000,Math.round(v)));document.documentElement.style.setProperty('--vvfix',fixPx+'px');}
-  function visibleBottom(){var vv=window.visualViewport;return vv?(vv.height+vv.offsetTop):window.innerHeight;}
-  function target(){
-    if(document.documentElement.classList.contains('kb-open'))return null;
-    var t=document.getElementById('app-tabs');
-    if(t&&!t.classList.contains('hidden')&&getComputedStyle(t).display!=='none')return {el:t};
-    var b=document.getElementById('pd-top');
-    if(b&&b.classList.contains('show'))return {el:b};
-    return null;
+  var fixPx=0,pend=null,tmr=null,finger=false,lastNudge=0,tdiff=null,probe=null,R=document.documentElement;
+  function setFix(v){v=Math.round(v);if(v===fixPx)return;fixPx=v;R.style.setProperty('--vvfix',v+'px');}
+  function isTxt(t){return !!t&&(t.tagName==='TEXTAREA'||t.isContentEditable||(t.tagName==='INPUT'&&!/^(button|checkbox|radio|range|file|color|submit|reset|image|hidden)$/i.test(t.type||'text')));}
+  function installed(){try{return window.navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches;}catch(e){return false;}}
+  function read(){
+    if(!probe||!probe.isConnected){probe=document.createElement('div');probe.id='vv-probe';probe.setAttribute('aria-hidden','true');probe.style.cssText='position:fixed;left:0;bottom:0;width:1px;height:100lvh;visibility:hidden;pointer-events:none;z-index:-1;';document.body.appendChild(probe);}
+    var vv=window.visualViewport,H=probe.offsetHeight||0,mx=Math.max(screen.width||0,screen.height||0);
+    var m={H:H,base:probe.getBoundingClientRect().bottom,ih:window.innerHeight,vh:vv?vv.height:window.innerHeight,vt:vv?vv.offsetTop:0,sc:vv&&vv.scale||1,app:installed()};
+    if(m.app&&H>200&&H<=mx+2){m.need=H+Math.max(0,m.vt)-m.base;if(m.need<40||m.need>H*0.8)m.need=0;}
+    else{m.need=m.vh+m.vt-m.base;if(m.need<0){if(m.need>-2||m.need<-120)m.need=0;}else if(m.need<6||m.need>1500)m.need=0;}
+    return m;
   }
-  function cssPx(v){var n=parseFloat(String(v||'').trim());return isNaN(n)?0:n;}
-  /* Dónde TENDRÍA que estar el borde de abajo del elemento, según lo que se ve en pantalla */
-  function delta(tg){
-    var r=tg.el.getBoundingClientRect(),vb=visibleBottom(),exp;
-    if(tg.el.id==='app-tabs')exp=vb;
-    else{var vvb=cssPx(document.documentElement.style.getPropertyValue('--vvb'));var bot=cssPx(getComputedStyle(tg.el).bottom)-fixPx;exp=vb+vvb-bot;}
-    return exp-r.bottom;
-  }
+  function log(m){try{var L=JSON.parse(localStorage.getItem('pd_bar_log')||'[]');L.push([new Date().toISOString().slice(5,16),Math.round(m.H),Math.round(m.ih),Math.round(m.vh),Math.round(m.vt),Math.round(m.base),Math.round(m.need),tdiff]);localStorage.setItem('pd_bar_log',JSON.stringify(L.slice(-6)));}catch(e){}}
   function check(){
     try{pdTabH();}catch(e){}
-    if(busy||document.hidden)return;
-    var vv=window.visualViewport;if(vv&&vv.scale&&vv.scale>1.05)return;
-    var tg=target();if(!tg)return;
-    var d=delta(tg);
-    if(Math.abs(d)<=6)return;
-    busy=true;
-    /* 1) forzar a iOS a recalcular la posición fija */
-    try{['app-tabs','pd-top','sess-float','demo-badge'].forEach(function(id){var e=document.getElementById(id);if(!e)return;var p=e.style.position;e.style.position='absolute';void e.offsetHeight;e.style.position=p;});}catch(e){}
-    requestAnimationFrame(function(){
-      var d2=delta(tg);
-      /* 2) si sigue corrida, se compensa la diferencia (se vuelve a 0 sola cuando iOS se acomoda) */
-      if(Math.abs(d2)>6)setFix(fixPx-d2);
-      busy=false;
-    });
+    if(document.hidden||!document.body)return;
+    if(isTxt(document.activeElement)){pend=null;setFix(0);return;}         /* escribiendo: la barra está escondida */
+    if(R.classList.contains('kb-open'))R.classList.remove('kb-open');       /* el campo se borró sin avisar */
+    var m=read();if(m.sc>1.05)return;
+    if(!m.need){pend=null;setFix(0);return;}
+    if(Math.abs(-m.need-fixPx)<2)return;                                    /* ya está corregido */
+    if(pend==null||Math.abs(pend-m.need)>3){                                /* confirmar dos veces antes de mover */
+      pend=m.need;
+      /* primero, pedirle a iOS que recalcule con un scroll mínimo */
+      if(!finger&&m.need>=40&&Date.now()-lastNudge>3000){lastNudge=Date.now();var x=window.pageXOffset,y=window.pageYOffset;try{window.scrollTo(x,y>0?y-1:1);window.scrollTo(x,y);}catch(e){}}
+      soon(110);return;
+    }
+    pend=null;setFix(-m.need);if(m.need>=40)log(m);
   }
   function soon(ms){clearTimeout(tmr);tmr=setTimeout(check,ms||120);}
-  window.addEventListener('scroll',function(){soon(160);},{passive:true});
-  window.addEventListener('resize',function(){soon(200);setTimeout(check,700);});
-  window.addEventListener('orientationchange',function(){setTimeout(check,400);setTimeout(check,1000);});
-  if(window.visualViewport){visualViewport.addEventListener('resize',function(){soon(200);});visualViewport.addEventListener('scroll',function(){soon(200);});}
-  document.addEventListener('visibilitychange',function(){if(!document.hidden){setTimeout(check,250);setTimeout(check,900);}});
-  window.addEventListener('pageshow',function(){setTimeout(check,300);});
-  document.addEventListener('focusout',function(){setTimeout(check,500);});
-  setInterval(check,1500);
+  function burst(){[60,250,600,1200].forEach(function(t){setTimeout(check,t);});}
+  window.addEventListener('scroll',function(){soon(120);},{passive:true});
+  window.addEventListener('resize',burst);window.addEventListener('orientationchange',burst);window.addEventListener('pageshow',burst);
+  if(window.visualViewport){visualViewport.addEventListener('resize',function(){soon(120);});visualViewport.addEventListener('scroll',function(){soon(120);});}
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)burst();});
+  document.addEventListener('focusin',function(e){if(isTxt(e.target)){pend=null;setFix(0);}});
+  document.addEventListener('focusout',function(){setTimeout(burst,230);});
+  document.addEventListener('touchstart',function(e){finger=true;var t=e.touches&&e.touches[0];if(t)tdiff=Math.round(t.clientY-t.screenY);},{passive:true,capture:true});
+  ['touchend','touchcancel'].forEach(function(n){document.addEventListener(n,function(){finger=false;soon(150);},{passive:true,capture:true});});
+  setInterval(check,1000);
   window.pdBarCheck=check;
+  /* Ajustes → tocar el número de versión: medidas de este dispositivo, por si hay que revisar algo */
+  window.pdBarInfo=function(){var m=read(),L=[];try{L=JSON.parse(localStorage.getItem('pd_bar_log')||'[]');}catch(e){}
+    showInfo('PDapp '+APP_VERSION+'\n\nalto '+Math.round(m.H)+' · ventana '+Math.round(m.ih)+' · visible '+Math.round(m.vh)+'+'+Math.round(m.vt)+' · borde '+Math.round(m.base)+' · ajuste '+fixPx+' · dedo '+tdiff+' · '+(m.app?'instalada':'navegador')+'\n\n'+(L.length?L.map(function(x){return x.join(' / ');}).join('\n'):'—'));};
 })();
 /* ===================== MENÚ LATERAL: tarjeta "Hoy", botón "+" y perfil ===================== */
 function sideTodayStats(){
@@ -17937,18 +17940,8 @@ function prRmRender(box,exk,vid){
      y cualquier valor raro (negativo o enorme) vuelve a 0. No se recalcula al hacer scroll. */
   var TOUCH=false;try{TOUCH=(navigator.maxTouchPoints||0)>0||window.matchMedia('(pointer:coarse)').matches;}catch(e){}
   function set(v){document.documentElement.style.setProperty('--vvb',v+'px');}
-  function fix(){
-    try{
-      var vv=window.visualViewport;
-      if(!TOUCH||!vv){set(0);return;}
-      if(vv.scale&&vv.scale>1.05){set(0);return;}
-      var diff=window.innerHeight-vv.height;
-      if(diff>150){set(0);return;}           /* teclado de pantalla abierto: no se toca */
-      var off=Math.round(window.innerHeight-(vv.height+vv.offsetTop));
-      if(off<2||off>120)off=0;               /* tope: nunca más que una barra de atajos */
-      set(off);
-    }catch(e){set(0);}
-  }
+  /* La posición la decide un solo lugar: pdBarCheck (ver BARRA DE ABAJO). */
+  function fix(){set(0);try{pdBarCheck();}catch(e){}}
   if(window.visualViewport)visualViewport.addEventListener('resize',fix);
   window.addEventListener('orientationchange',function(){setTimeout(fix,300);setTimeout(fix,900);});
   window.addEventListener('resize',function(){setTimeout(fix,150);});
