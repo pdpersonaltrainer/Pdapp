@@ -640,6 +640,15 @@ html.dragging-ex ::-moz-selection{background:transparent;}
 #pd-top.show{opacity:1;transform:none;pointer-events:auto;}
 /* ===== Cobros ===== */
 .cb-tabs{display:flex;gap:8px;margin-bottom:12px;}
+.sb-w{position:relative;display:block;}.sb-mb{margin-bottom:8px;}.sb-mb .lv-search{margin-bottom:0;}
+.cb-bar .sb-w{flex:1 1 170px;min-width:0;}.cb-bar .sb-w input{width:100%;}
+.sb-x{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:38px;height:38px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:none;color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+.sb-x svg{box-sizing:content-box;padding:4px;border-radius:50%;background:var(--border2);color:var(--text);width:12px!important;height:12px!important;}
+.sb-x:active svg{opacity:.6;}
+input:placeholder-shown + .sb-x{display:none;}
+input:has(+ .sb-x){padding-right:42px!important;}
+input[type="search"]::-webkit-search-cancel-button{-webkit-appearance:none;display:none;}
+.rd-search{position:relative;}
 .cb-bar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
 .cb-bar input,.cb-bar select{flex:1 1 170px;min-width:0;box-sizing:border-box;background:var(--s2);border:1px solid var(--border2);border-radius:var(--rsm);padding:11px 12px;color:var(--text);font-family:'Barlow',sans-serif;font-size:16px;outline:none;}
 .cb-kp{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px;}
@@ -1783,8 +1792,7 @@ html[data-theme="papel"] .pw-d i{background:rgba(20,22,26,0.05);}
     </div>
     <div id="player-search-wrap" style="display:none;position:relative;margin-bottom:14px;">
       <span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted2);display:flex;pointer-events:none;"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
-      <input type="text" id="player-search" oninput="onPlayerSearch()" placeholder="Buscar alumno..." autocomplete="off" style="width:100%;box-sizing:border-box;background:var(--s2);border:1px solid var(--border2);border-radius:var(--rsm);padding:11px 36px;font-family:'Barlow',sans-serif;font-size:14px;color:var(--text);outline:none;">
-      <span id="player-search-clear" onclick="clearPlayerSearch()" style="display:none;position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--muted2);cursor:pointer;padding:4px;"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+      <input type="text" id="player-search" oninput="onPlayerSearch()" placeholder="Buscar alumno..." autocomplete="off" style="width:100%;box-sizing:border-box;background:var(--s2);border:1px solid var(--border2);border-radius:var(--rsm);padding:11px 36px;font-family:'Barlow',sans-serif;font-size:14px;color:var(--text);outline:none;"><button type="button" class="sb-x" tabindex="-1" aria-label="Borrar búsqueda" onclick="sbClear(this)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
     <div class="players-grid" id="players-grid"></div>
     <div id="panel-view" style="display:none;"></div>
@@ -1940,7 +1948,7 @@ html[data-theme="papel"] .pw-d i{background:rgba(20,22,26,0.05);}
   </header>
   <div class="lib-topbar"><div class="lib-topbar-inner"><h2>Ejercicios</h2><div style="display:flex;gap:6px;"><button class="add-lib-btn hidden" id="add-lib-btn" onclick="openLibModal()">+ Agregar</button><button class="add-lib-btn hidden" id="import-lib-btn" onclick="document.getElementById('lib-file-input').click()" style="background:var(--s2);color:var(--mob);border:1px solid var(--border2);">&#x2191; Importar</button><input type="file" id="lib-file-input" accept=".json,application/json" style="display:none" onchange="importLibFromFile(this)"/><button class="add-lib-btn hidden" id="export-lib-btn" onclick="exportLib()" style="background:var(--s2);color:var(--mob);border:1px solid var(--border2);">&#x2193; Backup</button></div></div></div>
   <div style="max-width:var(--cw);margin:0 auto;padding:8px 13px 0;">
-  <input type="text" id="lib-search" placeholder="Buscar ejercicio..." oninput="filterLibSearch()" style="width:100%;background:var(--s2);border:1px solid var(--border);border-radius:var(--rsm);padding:11px 14px;font-family:'Barlow',sans-serif;font-size:14px;color:var(--text);outline:none;" />
+  <div class="sb-w"><input type="text" id="lib-search" placeholder="Buscar ejercicio..." oninput="filterLibSearch()" style="width:100%;background:var(--s2);border:1px solid var(--border);border-radius:var(--rsm);padding:11px 14px;font-family:'Barlow',sans-serif;font-size:14px;color:var(--text);outline:none;" /><button type="button" class="sb-x" tabindex="-1" aria-label="Borrar búsqueda" onclick="sbClear(this)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
 </div>
 <div style="max-width:var(--cw);margin:0 auto;padding:8px 13px 0;"><select id="lib-pat-filter" onchange="setLibPattern(this.value)" style="width:100%;background:var(--s2);border:1px solid var(--border2);border-radius:var(--rsm);padding:9px 12px;font-family:'Barlow',sans-serif;font-size:13px;color:var(--text);outline:none;"><option value="">Todas las acciones</option><option value="dr_bi">Dominante rodilla · Bi</option><option value="dr_uni">Dominante rodilla · Uni</option><option value="dc_bi">Dominante cadera · Bi</option><option value="dc_uni">Dominante cadera · Uni</option><option value="eh_bi">Empuje horizontal · Bi</option><option value="eh_uni">Empuje horizontal · Uni</option><option value="ev_bi">Empuje vertical · Bi</option><option value="ev_uni">Empuje vertical · Uni</option><option value="th">Tracción horizontal</option><option value="tv">Tracción vertical</option><option value="s2">Salto 2 piernas</option><option value="s1">Salto 1 pierna</option></select></div>
 <div class="lib-filters" id="lib-source-row" style="display:none;"></div>
@@ -2396,7 +2404,7 @@ html[data-theme="papel"] .pw-d i{background:rgba(20,22,26,0.05);}
     <h3 id="pick-title">Agregar desde Biblioteca</h3>
     <div style="position:relative;margin-bottom:8px;">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--muted);pointer-events:none;"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input id="pick-search" type="text" oninput="setPickSearch(this.value)" placeholder="Buscar ejercicio..." style="width:100%;background:var(--s2);border:1px solid var(--border2);border-radius:var(--rsm);padding:9px 12px 9px 34px;font-family:'Barlow',sans-serif;font-size:13px;color:var(--text);outline:none;"/>
+      <input id="pick-search" type="text" oninput="setPickSearch(this.value)" placeholder="Buscar ejercicio..." style="width:100%;background:var(--s2);border:1px solid var(--border2);border-radius:var(--rsm);padding:9px 12px 9px 34px;font-family:'Barlow',sans-serif;font-size:13px;color:var(--text);outline:none;"/><button type="button" class="sb-x" tabindex="-1" aria-label="Borrar búsqueda" onclick="sbClear(this)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
     <select id="pick-type-filter" onchange="setPickType(this.value)" style="width:100%;background:var(--s2);border:1px solid var(--border2);border-radius:var(--rsm);padding:9px 12px;margin-bottom:8px;font-family:'Barlow',sans-serif;font-size:13px;color:var(--text);outline:none;"><option value="">Todos los tipos</option><option value="mob">Movilidad</option><option value="act">Activaci&#243;n y Prevenci&#243;n</option><option value="fza">Fuerza</option><option value="cm">Estabilidad / Core</option><option value="exp">Explosivos / Velocidad</option><option value="cam">Carrera</option><option value="est">Estiramientos din&#225;micos</option></select>
     <select id="pick-pat-filter" onchange="setPickPattern(this.value)" style="width:100%;background:var(--s2);border:1px solid var(--border2);border-radius:var(--rsm);padding:9px 12px;margin-bottom:10px;font-family:'Barlow',sans-serif;font-size:13px;color:var(--text);outline:none;"><option value="">Todas las acciones</option><option value="dr_bi">Dominante rodilla &middot; Bi</option><option value="dr_uni">Dominante rodilla &middot; Uni</option><option value="dc_bi">Dominante cadera &middot; Bi</option><option value="dc_uni">Dominante cadera &middot; Uni</option><option value="eh_bi">Empuje horizontal &middot; Bi</option><option value="eh_uni">Empuje horizontal &middot; Uni</option><option value="ev_bi">Empuje vertical &middot; Bi</option><option value="ev_uni">Empuje vertical &middot; Uni</option><option value="th">Tracci&#243;n horizontal</option><option value="tv">Tracci&#243;n vertical</option><option value="s2">Salto 2 piernas</option><option value="s1">Salto 1 pierna</option></select>
@@ -2667,7 +2675,7 @@ html[data-theme="papel"] .pw-d i{background:rgba(20,22,26,0.05);}
     <h3>Insertar sesión</h3>
     <div style="background:var(--s2);border-radius:var(--rsm);padding:10px 12px;font-size:12px;color:var(--muted);margin-bottom:14px;">Insertando: <b id="tpl-ins-name" style="color:var(--mob);"></b></div>
     <div class="form-row"><label>Fecha para todos</label><div style="display:flex;gap:8px;"><input type="date" id="tpl-ins-date" style="flex:1;min-width:0;background:var(--s2);border:1px solid var(--border2);border-radius:var(--rsm);padding:9px 10px;font-family:'Barlow',sans-serif;font-size:13px;color:var(--text);outline:none;"/><button class="mbtn mbtn-cancel" style="flex:none;padding:0 14px;" onclick="tplInsApplyAll()">Aplicar</button></div><div style="font-size:11px;color:var(--muted2);margin-top:5px;">Pone esta fecha a todos los marcados. Después podés cambiarla en cada alumno.</div></div>
-    <div class="form-row" style="margin-bottom:8px;"><label>Alumnos</label><input type="text" id="tpl-ins-q" placeholder="Buscar alumno..." oninput="tplInsSearch(this.value)" style="width:100%;background:var(--s2);border:1px solid var(--border2);border-radius:var(--rsm);padding:9px 10px;font-family:'Barlow',sans-serif;font-size:13px;color:var(--text);outline:none;"/></div>
+    <div class="form-row" style="margin-bottom:8px;"><label>Alumnos</label><div class="sb-w"><input type="text" id="tpl-ins-q" placeholder="Buscar alumno..." oninput="tplInsSearch(this.value)" style="width:100%;background:var(--s2);border:1px solid var(--border2);border-radius:var(--rsm);padding:9px 10px;font-family:'Barlow',sans-serif;font-size:13px;color:var(--text);outline:none;"/><button type="button" class="sb-x" tabindex="-1" aria-label="Borrar búsqueda" onclick="sbClear(this)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></div>
     <div id="tpl-ins-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;"></div>
     <div id="tpl-ins-list" style="max-height:42vh;overflow-y:auto;border:1px solid var(--border2);border-radius:var(--rsm);margin-bottom:8px;"></div>
     <div style="font-size:11px;color:var(--muted2);margin-bottom:12px;">Reemplaza lo que haya ese día en cada alumno marcado.</div>
@@ -2719,7 +2727,7 @@ html[data-theme="papel"] .pw-d i{background:rgba(20,22,26,0.05);}
     <div id="maxes-pending"></div>
     <div style="position:relative;margin-bottom:8px;">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--muted);pointer-events:none;"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input id="maxes-search" type="text" oninput="maxesFilter(this.value)" placeholder="Buscar ejercicio..." style="width:100%;box-sizing:border-box;background:var(--s2);border:1px solid var(--border2);border-radius:var(--rsm);padding:9px 12px 9px 34px;font-size:14px;color:var(--text);outline:none;font-family:'Barlow',sans-serif;"/>
+      <input id="maxes-search" type="text" oninput="maxesFilter(this.value)" placeholder="Buscar ejercicio..." style="width:100%;box-sizing:border-box;background:var(--s2);border:1px solid var(--border2);border-radius:var(--rsm);padding:9px 12px 9px 34px;font-size:14px;color:var(--text);outline:none;font-family:'Barlow',sans-serif;"/><button type="button" class="sb-x" tabindex="-1" aria-label="Borrar búsqueda" onclick="sbClear(this)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
     <div id="maxes-lib" style="max-height:30vh;overflow-y:auto;-webkit-overflow-scrolling:touch;"></div>
     <div style="height:1px;background:var(--border2);margin:14px 0 10px;"></div>
@@ -3109,7 +3117,7 @@ var profilePhotoData=null;
 var TRAINER_ID=null;
 var PLAYER_MODE=false;
 /* ===== AUTO-ACTUALIZACIÓN ===== */
-var APP_VERSION='20261230-1';
+var APP_VERSION='20261230-2';
 (function(){
   try{
     setTimeout(function(){
@@ -4095,7 +4103,7 @@ function pdSelOpen(s,b,opt){
     document.addEventListener('keydown',function(ev){if(ev.key==='Escape')pdSelClose();});}
   p.__s=s;
   var cur=s.value,h='',lastG=null,srch=!!opt.search&&s.options.length>6;
-  if(srch)h+='<div class="pds-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="'+tr('Buscar…')+'" autocomplete="off"/></div>';
+  if(srch)h+='<div class="pds-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="'+tr('Buscar…')+'" autocomplete="off"/>'+SBX()+'</div>';
   for(var i=0;i<s.options.length;i++){var o=s.options[i],v=o.value,pg=o.parentNode&&o.parentNode.tagName==='OPTGROUP'?o.parentNode:null;
     if(pg!==lastG){lastG=pg;if(pg)h+='<div class="pds-grp">'+String(pg.label||'').replace(/</g,'&lt;')+'</div>';}
     h+='<button type="button" role="option" class="pds-it'+(v===cur?' on':'')+(v?'':' pds-all')+'" data-i="'+i+'">'+pdLead(opt,v)+'<span>'+o.textContent.replace(/</g,'&lt;')+'</span>'+(v===cur?'<svg class="pds-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':'')+'</button>';}
@@ -5421,7 +5429,7 @@ function rendBar(keepFocus){
     var img=p.photo?'<img src="'+p.photo+'"/>':'<span>'+String(p.name||'?').slice(0,1)+'</span>';
     return '<button class="rd-av'+(on?' on':'')+'" onclick="rendSelect(\''+p.id+'\')">'+img+'<em>'+String((p.name||'').split(' ')[0]).replace(/</g,'&lt;')+'</em></button>';}).join('')||'<div style="font-size:13px;color:var(--muted2);padding:14px 4px;">'+tr('Sin resultados')+'</div>';
   if(keepFocus&&document.getElementById('rd-row')){document.getElementById('rd-row').innerHTML=av;return;}
-  b.innerHTML='<div class="rd-top"><div class="rd-search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="search" placeholder="'+tr('Buscar alumno...')+'" value="'+String(REND.q||'').replace(/"/g,'&quot;')+'" oninput="rendSearch(this.value)"></div>'
+  b.innerHTML='<div class="rd-top"><div class="rd-search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="search" placeholder="'+tr('Buscar alumno...')+'" value="'+String(REND.q||'').replace(/"/g,'&quot;')+'" oninput="rendSearch(this.value)">'+SBX()+'</div>'
     +'<button class="rd-go" onclick="rendGoPlan()">'+tr('Ir al plan')+' ›</button></div>'
     +'<div class="rd-row" id="rd-row">'+av+'</div>';
 }
@@ -5621,7 +5629,7 @@ function renderTemplates(onlyList){
   }
   var searchBox=(own.length>=5)?'<div style="position:relative;margin-bottom:12px;">'
     +'<span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted2);display:flex;pointer-events:none;"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>'
-    +'<input type="text" id="tpl-search" value="'+String(tplQuery).replace(/"/g,'&quot;')+'" oninput="onTplSearch()" placeholder="'+tr('Buscar sesión...')+'" style="width:100%;box-sizing:border-box;background:var(--s2);border:1px solid var(--border2);border-radius:var(--rsm);padding:10px 12px 10px 34px;font-family:\'Barlow\',sans-serif;font-size:14px;color:var(--text);outline:none;"></div>':'';
+    +'<input type="text" id="tpl-search" value="'+String(tplQuery).replace(/"/g,'&quot;')+'" oninput="onTplSearch()" placeholder="'+tr('Buscar sesión...')+'" style="width:100%;box-sizing:border-box;background:var(--s2);border:1px solid var(--border2);border-radius:var(--rsm);padding:10px 12px 10px 34px;font-family:\'Barlow\',sans-serif;font-size:14px;color:var(--text);outline:none;">'+SBX()+'</div>':'';
 
   var list=own.filter(function(x){
     if(tplFolder==='__none__'&&(x.folder||'').trim())return false;
@@ -6151,6 +6159,41 @@ function pdcPick(iso){var i=PDC.inp;if(!i)return;pdcClose();if(i.value===iso)ret
   document.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var i=hit(e);if(!i)return;e.preventDefault();pdcOpen(i);},true);
   function go(){pdcArm(document);try{new MutationObserver(function(ms){for(var k=0;k<ms.length;k++){if(ms[k].addedNodes&&ms[k].addedNodes.length){pdcArm(document);break;}}}).observe(document.body,{childList:true,subtree:true});}catch(e){}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+/* ===================== BUSCADORES (todas las lupas) =====================
+   1) La "x" borra lo escrito y deja el cursor listo. Se ve sola cuando hay texto (CSS :placeholder-shown).
+   2) Antes de achicar la lista de resultados, la página vuelve a la altura del buscador: si no, iOS se queda
+      parado en un lugar que ya no existe (pantalla negra / todo corrido) y no se ve lo que se escribe.
+   3) Al deslizar los resultados (dedo o trackpad) se suelta el buscador, como en las apps nativas. */
+var SBX=function(){return '<button type="button" class="sb-x" tabindex="-1" aria-label="'+tr('Borrar búsqueda')+'" onclick="sbClear(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>';};
+function sbClear(b){var i=b&&b.previousElementSibling;if(!i||i.tagName!=='INPUT')return;
+  var par=b.parentNode,id=i.id;i.value='';i.dispatchEvent(new Event('input',{bubbles:true}));
+  if(!i.isConnected)i=(id&&document.getElementById(id))||(par&&par.isConnected&&par.querySelector('input'))||null;
+  if(i)try{i.focus({preventScroll:true});}catch(e){i.focus();}}
+(function(){
+  function isSb(t){return !!(t&&t.tagName==='INPUT'&&t.nextElementSibling&&t.nextElementSibling.classList.contains('sb-x'));}
+  function inPage(i){return !i.closest('.modal-overlay,#pds-pop,.pds-q');}
+  /* alto que tapan los encabezados pegados arriba */
+  function headH(i){var h=0,sc=i.closest('[id^="screen-"]')||document;try{sc.querySelectorAll('header,.lib-topbar').forEach(function(e){var c=getComputedStyle(e);if(c.position==='sticky'||c.position==='fixed'){var t=parseFloat(c.top)||0;h=Math.max(h,t+e.offsetHeight);}});}catch(e){}return h;}
+  function show(i){if(!i||!i.isConnected||!inPage(i))return;
+    var vv=window.visualViewport,vt=vv?vv.offsetTop:0,vh=vv?vv.height:window.innerHeight,q=i.getBoundingClientRect(),h=headH(i);
+    if(q.top-vt>=h-2&&q.bottom-vt<=vh-4)return;
+    var y=Math.max(0,Math.round((window.pageYOffset||0)+q.top-h-10));
+    window.scrollTo(0,y+1);window.scrollTo(0,y);}
+  window.sbShow=show;
+  document.addEventListener('mousedown',function(e){if(e.target.closest&&e.target.closest('.sb-x'))e.preventDefault();},true);
+  document.addEventListener('input',function(e){var i=e.target;if(!isSb(i))return;show(i);
+    setTimeout(function(){var a=document.activeElement;show(isSb(a)?a:i);try{pdBarCheck();}catch(_){}},60);},true);
+  document.addEventListener('focusin',function(e){var i=e.target;if(isSb(i))setTimeout(function(){if(document.activeElement===i)show(i);},380);});
+  /* En ventanas: el alto queda quieto mientras se busca, para que la lupa no salte cuando hay menos resultados */
+  function box(i){var o=i.closest('.modal-overlay');return o&&(o.querySelector(':scope > .modal')||null);}
+  document.addEventListener('focusin',function(e){var i=e.target;if(!isSb(i))return;var m=box(i);if(m&&!m.style.minHeight){m.style.minHeight=m.offsetHeight+'px';m.setAttribute('data-sbh','1');}});
+  document.addEventListener('focusout',function(e){var i=e.target;if(!isSb(i))return;var m=box(i);setTimeout(function(){if(m&&m.getAttribute('data-sbh')&&!(isSb(document.activeElement)&&m.contains(document.activeElement))){m.style.minHeight='';m.removeAttribute('data-sbh');}},260);});
+  var y0=null,wy=0,wt=0;
+  function drop(t){var a=document.activeElement;if(isSb(a)&&t!==a&&!(t&&t.closest&&t.closest('.sb-x')))a.blur();}
+  document.addEventListener('touchstart',function(e){y0=e.touches&&e.touches.length===1?e.touches[0].clientY:null;},{passive:true,capture:true});
+  document.addEventListener('touchmove',function(e){if(y0==null)return;if(Math.abs(e.touches[0].clientY-y0)>12){y0=null;drop(e.target);}},{passive:true,capture:true});
+  document.addEventListener('wheel',function(e){var n=Date.now();if(n-wt>250)wy=0;wt=n;wy+=Math.abs(e.deltaY||0);if(wy>24&&(navigator.maxTouchPoints||0)>0)drop(e.target);},{passive:true,capture:true});
 })();
 /* El botón "volver arriba" se apoya ENCIMA de la barra de pestañas cuando está visible (antes la tapaba en el celu) */
 function pdTabH(){try{var t=document.getElementById('app-tabs'),r=document.documentElement;
@@ -8579,7 +8622,7 @@ function dupPickOpen(btn){
   if(!p){pdSelOpen(document.getElementById('dup-player'),btn,{});pdSelClose();p=document.getElementById('pds-pop');}
   if(p.style.display==='block'&&p.__s==='dup'){pdSelClose();return;}
   p.__s='dup';
-  p.innerHTML='<div class="pds-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="'+tr('Buscar…')+'" autocomplete="off"/></div><div class="dup-l"></div>'
+  p.innerHTML='<div class="pds-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="'+tr('Buscar…')+'" autocomplete="off"/>'+SBX()+'</div><div class="dup-l"></div>'
     +'<div class="dup-foot"><button type="button" class="dup-clr" onclick="DUP_SEL=[];dupPickRender();dupPickSync();">'+tr('Limpiar')+'</button><button type="button" class="dup-ok" onclick="pdSelClose()">'+tr('Listo')+'</button></div>';
   var qi=p.querySelector('.pds-q input');
   qi.addEventListener('input',function(){var q=pdNorm(qi.value.trim());p.querySelectorAll('.dup-it').forEach(function(x){x.style.display=!q||pdNorm(x.textContent).indexOf(q)>=0?'':'none';});
@@ -14278,7 +14321,7 @@ function lvOpenPicker(add){
   LVS._add=!!add;
   el.innerHTML='<div class="modal"><div class="modal-handle"></div><h3 style="margin-top:0;">'+tr(add?'Sumar un alumno':'Sesión en vivo')+'</h3>'
     +'<div style="font-size:13px;color:var(--muted2);margin:-4px 0 12px;line-height:1.45;">'+tr(add?'Elegí a quién sumar a la sesión.':'Elegí 2 o 3 alumnos que estás entrenando ahora.')+'</div>'
-    +'<input type="search" id="lvp-q" autocomplete="off" placeholder="'+tr('Buscar alumno...')+'" class="lv-search" oninput="lvPickList()">'
+    +'<div class="sb-w sb-mb"><input type="search" id="lvp-q" autocomplete="off" placeholder="'+tr('Buscar alumno...')+'" class="lv-search" oninput="lvPickList()">'+SBX()+'</div>'
     +'<div id="lvp-list" class="lv-plist"></div>'
     +'<div style="display:flex;gap:8px;margin-top:12px;"><button class="mbtn mbtn-cancel" style="flex:1;" onclick="document.getElementById(\'modal-lv-pick\').classList.remove(\'open\')">'+tr('Cancelar')+'</button>'
     +'<button class="mbtn mbtn-ok" id="lvp-go" style="flex:2;" onclick="lvPickGo()"></button></div></div>';
@@ -14739,9 +14782,33 @@ function pushHealthRender(){
     return m;
   }
   function log(m){try{var L=JSON.parse(localStorage.getItem('pd_bar_log')||'[]');L.push([new Date().toISOString().slice(5,16),Math.round(m.H),Math.round(m.ih),Math.round(m.vh),Math.round(m.vt),Math.round(m.base),Math.round(m.need),tdiff]);localStorage.setItem('pd_bar_log',JSON.stringify(L.slice(-6)));}catch(e){}}
+  /* Pantalla corrida: la vista quedó más allá del final de la página, o separada de lo que va fijo (menú, barra)
+     más de lo que ocupa el teclado. Pasa sobre todo en iPad con teclado físico y un campo activo.
+     Se confirma dos veces, nunca mientras se desliza, y se vuelve a un lugar válido. */
+  var offN=0,offT=0,offV=0,lastScr=0;
+  function moving(){return finger||Date.now()-lastScr<180;}
+  window.pdMoving=moving;
+  function offCheck(){
+    var vv=window.visualViewport;if(!vv||(vv.scale||1)>1.05){offN=0;return false;}
+    var m=read(),docH=document.documentElement.scrollHeight,pt=(vv.pageTop!=null)?vv.pageTop:((window.pageYOffset||0)+m.vt);
+    var over=pt>1?pt+m.vh-docH:0,room=Math.max(0,(m.H||m.ih)-m.vh)+40;
+    if(over<60&&m.vt<=room){offN=0;return false;}
+    if(moving()){soon(200);return true;}
+    if(offN>5){if(Math.abs(m.vt-offV)<20)return false;offN=0;}             /* iOS no hizo caso: no insistir hasta que cambie */
+    offV=m.vt;
+    if(Date.now()-offT<120){soon(130);return true;}
+    offT=Date.now();offN++;
+    if(offN===1){soon(140);return true;}                                    /* confirmar */
+    if(offN<=4){var y=Math.max(0,Math.round(Math.min(pt,docH-m.vh)));
+      try{window.scrollTo(0,y>0?y-1:1);window.scrollTo(0,y);}catch(e){}
+      if(offN===2)log(m);soon(160);return true;}
+    if(offN===5){var a=document.activeElement;if(isTxt(a)&&a.type==='search'||a&&a.nextElementSibling&&a.nextElementSibling.classList.contains('sb-x')){try{a.blur();}catch(e){}soon(300);}}
+    return true;
+  }
   function check(){
     try{pdTabH();}catch(e){}
     if(document.hidden||!document.body)return;
+    if(offCheck())return;
     if(isTxt(document.activeElement)){pend=null;setFix(0);return;}         /* escribiendo: la barra está escondida */
     if(R.classList.contains('kb-open'))R.classList.remove('kb-open');       /* el campo se borró sin avisar */
     var m=read();if(m.sc>1.05)return;
@@ -14750,14 +14817,14 @@ function pushHealthRender(){
     if(pend==null||Math.abs(pend-m.need)>3){                                /* confirmar dos veces antes de mover */
       pend=m.need;
       /* primero, pedirle a iOS que recalcule con un scroll mínimo */
-      if(!finger&&m.need>=40&&Date.now()-lastNudge>3000){lastNudge=Date.now();var x=window.pageXOffset,y=window.pageYOffset;try{window.scrollTo(x,y>0?y-1:1);window.scrollTo(x,y);}catch(e){}}
+      if(!moving()&&m.need>=40&&Date.now()-lastNudge>3000){lastNudge=Date.now();var x=window.pageXOffset,y=window.pageYOffset;try{window.scrollTo(x,y>0?y-1:1);window.scrollTo(x,y);}catch(e){}}
       soon(110);return;
     }
     pend=null;setFix(-m.need);if(m.need>=40)log(m);
   }
   function soon(ms){clearTimeout(tmr);tmr=setTimeout(check,ms||120);}
   function burst(){[60,250,600,1200].forEach(function(t){setTimeout(check,t);});}
-  window.addEventListener('scroll',function(){soon(120);},{passive:true});
+  window.addEventListener('scroll',function(){lastScr=Date.now();soon(200);},{passive:true});
   window.addEventListener('resize',burst);window.addEventListener('orientationchange',burst);window.addEventListener('pageshow',burst);
   if(window.visualViewport){visualViewport.addEventListener('resize',function(){soon(120);});visualViewport.addEventListener('scroll',function(){soon(120);});}
   document.addEventListener('visibilitychange',function(){if(!document.hidden)burst();});
@@ -14844,7 +14911,7 @@ function sidePlusSession(){
   var el=document.getElementById('modal-side-pick');
   if(!el){el=document.createElement('div');el.id='modal-side-pick';el.className='modal-overlay';el.onclick=function(e){if(e.target===el)el.classList.remove('open');};
     el.innerHTML='<div class="modal"><div class="modal-handle"></div><h3 style="margin-top:0;">'+tr('¿Para quién es el entrenamiento?')+'</h3>'
-      +'<input type="search" id="sp-q" autocomplete="off" placeholder="'+tr('Buscar alumno...')+'" style="width:100%;box-sizing:border-box;background:var(--s2);border:1px solid var(--border2);border-radius:var(--rsm);padding:11px 12px;color:var(--text);font-size:15px;margin-bottom:8px;" oninput="sidePickList()">'
+      +'<div class="sb-w sb-mb"><input type="search" id="sp-q" autocomplete="off" placeholder="'+tr('Buscar alumno...')+'" style="width:100%;box-sizing:border-box;background:var(--s2);border:1px solid var(--border2);border-radius:var(--rsm);padding:11px 12px;color:var(--text);font-size:15px;" oninput="sidePickList()">'+SBX()+'</div>'
       +'<div id="sp-list" style="max-height:52vh;overflow-y:auto;"></div>'
       +'<button class="mbtn mbtn-cancel" style="width:100%;margin-top:12px;" onclick="document.getElementById(\'modal-side-pick\').classList.remove(\'open\')">'+tr('Cancelar')+'</button></div>';
     document.body.appendChild(el);}
@@ -14977,7 +15044,7 @@ function cobRender(){
   if(!COB.ok){el.innerHTML='<div class="cb-empty">'+tr('Cargando...')+'</div>';return;}
   if(!COB.pl.length){el.innerHTML='<div class="cb-empty">'+tr('Todavía no tenés alumnos.')+'</div>';return;}
   var h='<div class="cb-tabs"><button class="cv-btn'+(COB.tab==='l'?' cv-active':'')+'" onclick="cobSetTab(\'l\')">'+tr('Alumnos')+'</button><button class="cv-btn'+(COB.tab==='g'?' cv-active':'')+'" onclick="cobSetTab(\'g\')">'+tr('Cobro rápido')+'</button></div>'
-    +'<div class="cb-bar"><input type="search" id="cob-q" autocomplete="off" placeholder="'+tr('Buscar alumno...')+'" value="'+wlEsc(COB.q)+'" oninput="COB.q=this.value;cobMain()">'
+    +'<div class="cb-bar"><div class="sb-w"><input type="search" id="cob-q" autocomplete="off" placeholder="'+tr('Buscar alumno...')+'" value="'+wlEsc(COB.q)+'" oninput="COB.q=this.value;cobMain()">'+SBX()+'</div>'
     +(COB.mem.length>1?'<select id="cob-who" aria-label="'+tr('Profe')+'" onchange="COB.who=this.value;cobMain()"><option value="">'+tr('Todo el equipo')+'</option>'+COB.mem.map(function(m){return '<option value="'+m.id+'"'+(COB.who===m.id?' selected':'')+'>'+wlEsc(m.id===MY_UID?tr('Mis alumnos'):(m.display_name||m.email||'—'))+'</option>';}).join('')+'</select>':'')+'</div><div id="cob-main"></div>';
   el.innerHTML=h;cobMain();
 }
@@ -15840,6 +15907,7 @@ STATIC_I18N["Flexor de cadera"]=STATIC_I18N["Flexor de cadera"]||["Hip flexor", 
 STATIC_I18N["Anti extensión"]=STATIC_I18N["Anti extensión"]||["Anti-extension", "Anti-estensione"];
 STATIC_I18N["Anti flexión"]=STATIC_I18N["Anti flexión"]||["Anti-flexion", "Anti-flessione"];
 STATIC_I18N["Anti flexión lateral"]=STATIC_I18N["Anti flexión lateral"]||["Anti-lateral flexion", "Anti-flessione laterale"];
+STATIC_I18N["Borrar búsqueda"]=STATIC_I18N["Borrar búsqueda"]||["Clear search", "Cancella ricerca"];
 STATIC_I18N["Velocidad y técnica"]=STATIC_I18N["Velocidad y técnica"]||["Speed & technique", "Velocità e tecnica"];
 STATIC_I18N["Anti rotación"]=STATIC_I18N["Anti rotación"]||["Anti-rotation", "Anti-rotazione"];
 STATIC_I18N["Dominante tobillo · Bi"]=STATIC_I18N["Dominante tobillo · Bi"]||["Ankle dominant · Bi", "Dominante caviglia · Bi"];
@@ -17949,7 +18017,7 @@ function prRmRender(box,exk,vid){
   window.addEventListener('resize',function(){setTimeout(fix,150);});
   document.addEventListener('focusout',function(e){var t=e.target;
     if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)){
-      setTimeout(function(){try{window.scrollTo(window.pageXOffset,window.pageYOffset);}catch(_){}fix();},100);
+      setTimeout(function(){try{if(!(window.pdMoving&&pdMoving()))window.scrollTo(window.pageXOffset,window.pageYOffset);}catch(_){}fix();},100);
       setTimeout(fix,450);}
   });
   document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(fix,200);});
@@ -17965,6 +18033,8 @@ function prRmRender(box,exk,vid){
      el cursor dibujado donde estaba. Al terminar ese movimiento se fuerza a redibujar el campo activo. */
   var _crT=null;
   function caretFix(){var a=document.activeElement;if(!TOUCH||!isTxt(a))return;
+    if(window.pdMoving&&pdMoving()){caretSoon();return;}
+    var _q=a.getBoundingClientRect(),_v=window.visualViewport,_t=_v?_v.offsetTop:0;if(_q.bottom<_t||_q.top>_t+(_v?_v.height:window.innerHeight))return; /* fuera de vista: no tirar de la página */
     try{a.style.transform='translateZ(0)';void a.offsetHeight;requestAnimationFrame(function(){a.style.transform='';});}catch(e){}
     try{if(a.type!=='number'&&typeof a.selectionStart==='number'){var s0=a.selectionStart,s1=a.selectionEnd;a.setSelectionRange(s0,s1);}}catch(e){}}
   function caretSoon(){clearTimeout(_crT);_crT=setTimeout(caretFix,90);}
