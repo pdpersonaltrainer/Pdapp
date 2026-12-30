@@ -3109,7 +3109,7 @@ var profilePhotoData=null;
 var TRAINER_ID=null;
 var PLAYER_MODE=false;
 /* ===== AUTO-ACTUALIZACIÓN ===== */
-var APP_VERSION='20261229-1';
+var APP_VERSION='20261230-1';
 (function(){
   try{
     setTimeout(function(){
@@ -7928,7 +7928,7 @@ PATTERNS=PATTERNS.concat([
   ['dt_bi','Dominante tobillo · Bi'],['dt_uni','Dominante tobillo · Uni'],
   ['th_bi','Tracción horizontal · Bi'],['th_uni','Tracción horizontal · Uni'],
   ['tv_bi','Tracción vertical · Bi'],['tv_uni','Tracción vertical · Uni'],
-  ['saltos','Saltos'],
+  ['saltos','Saltos'],['vel','Velocidad y técnica'],
   ['mv_col','Columna'],['mv_cad','Cadera'],['mv_tob','Tobillo'],['mv_hom','Hombros'],['mv_dor','Dorsal'],
   ['es_isq','Isquios'],['es_glu','Glúteos'],['es_abd','Abductores'],['es_cua','Cuádriceps'],
   ['es_gem','Gemelo / Sóleo'],['es_pec','Pectoral'],['es_dor','Dorsal'],['es_pso','Psoas'],
@@ -7938,12 +7938,13 @@ PATTERNS=PATTERNS.concat([
 var PATLABEL={};PATTERNS.forEach(function(x){PATLABEL[x[0]]=x[1];});
 /* Qué patrones corresponden a cada tipo de ejercicio */
 var _PAT_FUERZA=['dr_bi','dr_uni','dc_bi','dc_uni','dt_bi','dt_uni','eh_bi','eh_uni','ev_bi','ev_uni','th_bi','th_uni','tv_bi','tv_uni'];
+var _PAT_CORE=['cm_aext','cm_afle','cm_alat','cm_arot'];
 var PAT_BY_TYPE={
-  mob:['mv_col','mv_cad','mv_tob','mv_hom','mv_dor'],
+  mob:['mv_col','mv_cad','mv_tob','mv_hom','mv_dor','vel'],
   est:['es_isq','es_glu','es_abd','es_cua','es_gem','es_pec','es_dor','es_pso'],
-  act:_PAT_FUERZA.slice(),
-  fza:_PAT_FUERZA.slice(),
-  exp:_PAT_FUERZA.concat(['saltos','s2','s1']),
+  act:_PAT_FUERZA.concat(_PAT_CORE,['vel']),
+  fza:_PAT_FUERZA.concat(_PAT_CORE),
+  exp:_PAT_FUERZA.concat(['saltos','s2','s1','vel']),
   cm :['cm_aext','cm_afle','cm_alat','cm_arot'],
   cam:[]
 };
@@ -7969,7 +7970,7 @@ function onExTypeChange(){
 /* Sin tipo elegido se listan solo las ACCIONES (fuerza, saltos y core). Las zonas de movilidad y
    estiramiento aparecen al elegir ese tipo, y th/tv viejos (sin Bi/Uni) ya no se ofrecen: se encuentran
    igual al filtrar por Tracción horizontal/vertical · Bi o · Uni. */
-var PAT_ACTIONS=_PAT_FUERZA.filter(function(x){return x!=='fc';}).concat(['saltos','s2','s1','cm_aext','cm_afle','cm_alat','cm_arot']);
+var PAT_ACTIONS=_PAT_FUERZA.filter(function(x){return x!=='fc';}).concat(['saltos','s2','s1','vel','cm_aext','cm_afle','cm_alat','cm_arot']);
 function patMatch(e,p){if(!p)return true;var q=e&&e.pattern;if(q===p)return true;
   if(q==='th'&&(p==='th_bi'||p==='th_uni'))return true;if(q==='tv'&&(p==='tv_bi'||p==='tv_uni'))return true;return false;}
 function patOptionsFor(type){
@@ -15839,6 +15840,7 @@ STATIC_I18N["Flexor de cadera"]=STATIC_I18N["Flexor de cadera"]||["Hip flexor", 
 STATIC_I18N["Anti extensión"]=STATIC_I18N["Anti extensión"]||["Anti-extension", "Anti-estensione"];
 STATIC_I18N["Anti flexión"]=STATIC_I18N["Anti flexión"]||["Anti-flexion", "Anti-flessione"];
 STATIC_I18N["Anti flexión lateral"]=STATIC_I18N["Anti flexión lateral"]||["Anti-lateral flexion", "Anti-flessione laterale"];
+STATIC_I18N["Velocidad y técnica"]=STATIC_I18N["Velocidad y técnica"]||["Speed & technique", "Velocità e tecnica"];
 STATIC_I18N["Anti rotación"]=STATIC_I18N["Anti rotación"]||["Anti-rotation", "Anti-rotazione"];
 STATIC_I18N["Dominante tobillo · Bi"]=STATIC_I18N["Dominante tobillo · Bi"]||["Ankle dominant · Bi", "Dominante caviglia · Bi"];
 STATIC_I18N["Dominante tobillo · Uni"]=STATIC_I18N["Dominante tobillo · Uni"]||["Ankle dominant · Uni", "Dominante caviglia · Uni"];
